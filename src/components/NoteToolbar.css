@@ -1,0 +1,28 @@
+.note-toolbar {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.note-format {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.note-bold {
+  font-weight: 700;
+}
+
+.note-italic {
+  font-style: italic;
+}
+
+.note-underline {
+  text-decoration: underline;
+}

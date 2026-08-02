@@ -51,3 +51,14 @@ legend {
 .swatch.selected {
   border-color: var(--color-text);
 }
+
+.note-field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.note-field-header label {
+  margin-bottom: 0;
+}

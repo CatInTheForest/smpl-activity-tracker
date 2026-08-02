@@ -43,12 +43,46 @@
   padding: var(--space-5);
 }
 
-.notes-label {
+.notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
   margin-bottom: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.notes-label {
+  margin: 0;
+  font-weight: inherit;
+}
+
+.notes-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.notes-controls > button {
+  font: var(--label);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding: var(--space-1) var(--space-3);
 }
 
 .notes-textarea {
   min-height: 180px;
+}
+
+/* The reading view keeps the height of the editor so the panel does not jump. */
+.notes-view {
+  min-height: 180px;
+  padding: var(--space-2) 0;
+}
+
+.notes-view-empty::before {
+  content: 'No notes yet. Use Edit notes to add some.';
+  color: var(--color-ink-soft);
 }
 
 /* Status strip along the top edge of the panel. */

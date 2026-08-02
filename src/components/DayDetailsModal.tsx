@@ -3,6 +3,7 @@ import { completionPercent, entriesByDate } from '../domain/intensity';
 import type { Activity } from '../domain/schema';
 import { formatDuration } from '../domain/time';
 import { ConfirmDialog } from './ConfirmDialog';
+import { FormattedText } from './FormattedText';
 import { Modal } from './Modal';
 import './DayDetailsModal.css';
 
@@ -79,7 +80,7 @@ export function DayDetailsModal({
                   </button>
                 </div>
               </div>
-              {entry.note ? <p className="day-entry-note">{entry.note}</p> : null}
+              {entry.note ? <FormattedText text={entry.note} className="day-entry-note" /> : null}
             </li>
           ))}
         </ul>

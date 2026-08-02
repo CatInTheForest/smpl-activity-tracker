@@ -1,0 +1,10 @@
+.formatted-text {
+  /* Keeps the author's line breaks and indentation exactly as typed. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.formatted-text:empty::before {
+  content: attr(data-placeholder);
+  color: var(--color-ink-soft);
+}

@@ -1,4 +1,13 @@
-import { addActivity, createProfile, expect, logSession, readSavedFile, test, todayIso } from './fixtures';
+import {
+  addActivity,
+  createProfile,
+  expect,
+  logSession,
+  readSavedFile,
+  setGeneralNotes,
+  test,
+  todayIso,
+} from './fixtures';
 
 const TODAY = todayIso();
 
@@ -20,18 +29,16 @@ test.describe('activities', () => {
   test('switching between activities swaps chart and notes', async ({ appPage }) => {
     await createProfile(appPage);
     await addActivity(appPage, { title: 'Guitar' });
-    await appPage.getByLabel('General notes for the activity').fill('Practice scales');
+    await setGeneralNotes(appPage, 'Practice scales');
     await addActivity(appPage, { title: 'Spanish', hours: '0', minutes: '30' });
-    await appPage.getByLabel('General notes for the activity').fill('Duolingo');
+    await setGeneralNotes(appPage, 'Duolingo');
 
     await appPage.getByRole('button', { name: 'Guitar', exact: true }).click();
     await expect(appPage.getByLabel('Activity chart for Guitar')).toBeVisible();
-    await expect(appPage.getByLabel('General notes for the activity')).toHaveValue(
-      'Practice scales',
-    );
+    await expect(appPage.getByText('Practice scales')).toBeVisible();
 
     await appPage.getByRole('button', { name: 'Spanish', exact: true }).click();
-    await expect(appPage.getByLabel('General notes for the activity')).toHaveValue('Duolingo');
+    await expect(appPage.getByText('Duolingo')).toBeVisible();
   });
 
   test('editing an activity renames it and keeps its logged time', async ({ appPage }) => {
@@ -245,7 +252,7 @@ test.describe('notes', () => {
   test('persists general notes to the file', async ({ appPage }) => {
     await createProfile(appPage);
     await addActivity(appPage, { title: 'Guitar' });
-    await appPage.getByLabel('General notes for the activity').fill('1. Buy a book\n2. Chapter one');
+    await setGeneralNotes(appPage, '1. Buy a book\n2. Chapter one');
 
     await expect
       .poll(async () => {
@@ -253,6 +260,50 @@ test.describe('notes', () => {
         return data.activities[0]?.generalNotes;
       })
       .toBe('1. Buy a book\n2. Chapter one');
+  });
+
+  test('shows formatting while reading and the markers while editing', async ({ appPage }) => {
+    await createProfile(appPage);
+    await addActivity(appPage, { title: 'Guitar' });
+    await setGeneralNotes(appPage, 'read **chapter one** and *relax*');
+
+    await expect(appPage.locator('.notes-view strong')).toHaveText('chapter one');
+    await expect(appPage.locator('.notes-view em')).toHaveText('relax');
+
+    // The file keeps the plain markers, so it stays readable in any editor.
+    await expect
+      .poll(async () => (await readSavedFile(appPage)).activities[0]?.generalNotes)
+      .toBe('read **chapter one** and *relax*');
+
+    await appPage.getByRole('button', { name: 'Edit notes' }).click();
+    await expect(appPage.getByLabel('General notes for the activity')).toHaveValue(
+      'read **chapter one** and *relax*',
+    );
+  });
+
+  test('the toolbar wraps the selected words', async ({ appPage }) => {
+    await createProfile(appPage);
+    await addActivity(appPage, { title: 'Guitar' });
+
+    await appPage.getByRole('button', { name: 'Edit notes' }).click();
+    const editor = appPage.getByLabel('General notes for the activity');
+    await editor.fill('read chapter one');
+    await editor.evaluate((el: HTMLTextAreaElement) => el.setSelectionRange(5, 16));
+
+    await appPage.getByRole('button', { name: 'Bold' }).click();
+
+    await expect(editor).toHaveValue('read **chapter one**');
+  });
+
+  test('a session note is formatted in the day popup', async ({ appPage }) => {
+    await createProfile(appPage);
+    await addActivity(appPage, { title: 'Guitar' });
+    await logSession(appPage, { minutes: '30', note: 'felt **great** today' });
+
+    await appPage.getByRole('button', { name: new RegExp(`^${TODAY}`) }).click();
+
+    const dialog = appPage.getByRole('dialog', { name: TODAY });
+    await expect(dialog.locator('strong')).toHaveText('great');
   });
 });
 

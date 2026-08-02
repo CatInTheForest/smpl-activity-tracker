@@ -125,8 +125,10 @@ textarea {
   min-height: 120px;
 }
 
+/* Amber, not the signal red: red already means error and record, and a red
+   ring around a healthy field reads as a problem. */
 :focus-visible {
-  outline: 2px solid var(--color-signal);
+  outline: 2px solid var(--color-amber);
   outline-offset: 2px;
 }
 

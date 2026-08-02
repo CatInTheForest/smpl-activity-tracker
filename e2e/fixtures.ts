@@ -122,6 +122,13 @@ export async function logSession(
   await expect(dialog).toBeHidden();
 }
 
+/** Notes read as formatted text until the edit button reveals the editor. */
+export async function setGeneralNotes(page: Page, text: string) {
+  await page.getByRole('button', { name: 'Edit notes' }).click();
+  await page.getByLabel('General notes for the activity').fill(text);
+  await page.getByRole('button', { name: 'Done' }).click();
+}
+
 /** Reads the JSON the app actually wrote, straight out of OPFS. */
 export async function readSavedFile(page: Page, fileName = 'activity-tracker.json') {
   return page.evaluate(async (name: string) => {

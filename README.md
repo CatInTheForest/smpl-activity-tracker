@@ -68,6 +68,28 @@ workflow sets it from the repository name, and local builds stay at the root.
 Free GitHub Pages requires a public repository. Nothing in this repository
 contains tracked data, so that only publishes the source.
 
+## Notes
+
+Both the activity notes and a session's note take a small amount of formatting:
+
+| Type this | Get |
+| --- | --- |
+| `**bold**` | **bold** |
+| `*italic*` | *italic* |
+| `__underline__` | underline |
+
+Activity notes read as formatted text and switch to an editor with **Edit
+notes**; a session's note is edited in place, since that modal is already a
+form. Either way the toolbar's B / I / U wrap the selected words, and clicking
+again unwraps them.
+
+The file stores the markers verbatim, so notes stay readable and editable in a
+plain text editor. Markup is parsed into React elements, never into HTML, so a
+note cannot inject anything.
+
+Underline has no Markdown equivalent, so `__x__` means underline here rather
+than the bold it would mean in strict Markdown.
+
 ## Appearance
 
 Two chassis, switched from the status strip: **Panel**, a cream hardware face,

@@ -52,7 +52,7 @@ describe('layout', () => {
     await renderMain();
 
     expect(screen.getByLabelText(/activity chart for learning guitar/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/general notes/i)).toHaveValue('Practice scales');
+    expect(screen.getByText('Practice scales')).toBeInTheDocument();
   });
 
   it('switches the chart and notes when another activity is selected', async () => {
@@ -68,7 +68,7 @@ describe('layout', () => {
     await userEvent.click(screen.getByRole('button', { name: /^learning spanish$/i }));
 
     expect(screen.getByLabelText(/activity chart for learning spanish/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/general notes/i)).toHaveValue('Duolingo streak');
+    expect(screen.getByText('Duolingo streak')).toBeInTheDocument();
   });
 
   it('prompts to add an activity when there are none', async () => {
@@ -195,6 +195,7 @@ describe('notes', () => {
   it('keeps edits to the general notes', async () => {
     await renderMain();
 
+    await userEvent.click(screen.getByRole('button', { name: /edit notes/i }));
     await userEvent.type(screen.getByLabelText(/general notes/i), ' daily');
 
     expect(screen.getByLabelText(/general notes/i)).toHaveValue('Practice scales daily');

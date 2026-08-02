@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { todayIso } from '../domain/calendar';
 import type { Entry } from '../domain/schema';
 import { LIMITS } from '../domain/schema';
 import { MAX_MINUTES_PER_DAY, fromMinutes, toMinutes } from '../domain/time';
 import { Modal } from './Modal';
+import { NoteToolbar } from './NoteToolbar';
 
 export interface EntryFormValues {
   date: string;
@@ -37,6 +38,7 @@ export function ActivityMeterModal({
   const [minutes, setMinutes] = useState(String(initialDuration.minutes));
   const [note, setNote] = useState(entry?.note ?? '');
   const [error, setError] = useState<string | null>(null);
+  const noteRef = useRef<HTMLTextAreaElement>(null);
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -126,8 +128,12 @@ export function ActivityMeterModal({
         </fieldset>
 
         <div className="field">
-          <label htmlFor="entry-note">Notes</label>
+          <div className="note-field-header">
+            <label htmlFor="entry-note">Notes</label>
+            <NoteToolbar textareaRef={noteRef} value={note} onChange={setNote} />
+          </div>
           <textarea
+            ref={noteRef}
             id="entry-note"
             value={note}
             maxLength={LIMITS.entryNoteMax}
