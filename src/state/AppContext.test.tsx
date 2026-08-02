@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { StrictMode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createEmptyAppData, serializeAppData } from '../domain/schema';
 import type { RestoreResult, StorageAdapter } from '../storage/types';
@@ -127,6 +128,44 @@ describe('bootstrap', () => {
 
     await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('onboarding'));
     expect(adapter.tryRestore).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves bootstrapping inside StrictMode, whose effects mount twice', async () => {
+    // Regression: the effect cleanup used to cancel the only in-flight restore,
+    // so the app hung on "Loading…" forever in dev.
+    const adapter = fakeAdapter();
+    render(
+      <StrictMode>
+        <AppProvider adapter={adapter}>
+          <Probe />
+        </AppProvider>
+      </StrictMode>,
+    );
+
+    await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('onboarding'));
+    expect(adapter.tryRestore).toHaveBeenCalledTimes(1);
+  });
+
+  it('reaches the ready state inside StrictMode when a file is restored', async () => {
+    const adapter = fakeAdapter({
+      tryRestore: vi.fn(async () => ({
+        status: 'ready' as const,
+        data: createEmptyAppData('Alex'),
+        fileName: 'f.json',
+        fromCache: false,
+      })),
+    });
+
+    render(
+      <StrictMode>
+        <AppProvider adapter={adapter}>
+          <Probe />
+        </AppProvider>
+      </StrictMode>,
+    );
+
+    await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('ready'));
+    expect(screen.getByTestId('profile')).toHaveTextContent('Alex');
   });
 });
 

@@ -74,14 +74,15 @@ export function AppProvider({ children, adapter: injectedAdapter }: AppProviderP
   }, []);
 
   useEffect(() => {
+    // The ref alone guarantees a single restore. Deliberately no cleanup-based
+    // cancellation: StrictMode mounts, unmounts, then remounts, and cancelling
+    // on that fake unmount would discard the only in-flight restore and strand
+    // the app on the loading screen.
     if (bootstrapped.current) return;
     bootstrapped.current = true;
 
-    let cancelled = false;
-
     void (async () => {
       const result = await adapter.tryRestore();
-      if (cancelled) return;
 
       // The user may have opened a file while tryRestore was still running.
       // Their choice wins; never clobber it with the restore outcome.
@@ -102,10 +103,6 @@ export function AppProvider({ children, adapter: injectedAdapter }: AppProviderP
           dispatch({ type: 'SHOW_ONBOARDING' });
       }
     })();
-
-    return () => {
-      cancelled = true;
-    };
   }, [adapter]);
 
   const saveNow = useCallback(async () => {
