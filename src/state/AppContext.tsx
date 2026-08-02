@@ -58,6 +58,10 @@ export function AppProvider({ children, adapter: injectedAdapter }: AppProviderP
   // Latest data, so the debounced save always writes the newest snapshot.
   const latestData = useRef<AppData | null>(null);
   latestData.current = state.data;
+  // Mirrors status so the async bootstrap can tell whether the user already
+  // moved on (e.g. picked a file) before tryRestore resolved.
+  const latestStatus = useRef(state.status);
+  latestStatus.current = state.status;
 
   /** Turn any thrown value into a dispatch, keeping cancellation silent. */
   const handleFailure = useCallback((error: unknown) => {
@@ -78,6 +82,10 @@ export function AppProvider({ children, adapter: injectedAdapter }: AppProviderP
     void (async () => {
       const result = await adapter.tryRestore();
       if (cancelled) return;
+
+      // The user may have opened a file while tryRestore was still running.
+      // Their choice wins; never clobber it with the restore outcome.
+      if (latestStatus.current !== 'bootstrapping') return;
 
       switch (result.status) {
         case 'ready':
