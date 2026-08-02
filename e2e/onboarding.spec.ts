@@ -10,7 +10,7 @@ test.describe('onboarding with File System Access', () => {
   test('creating a profile reaches the main screen and writes the file', async ({ appPage }) => {
     await createProfile(appPage, 'Alex');
 
-    await expect(appPage.getByText('No dreams yet')).toBeVisible();
+    await expect(appPage.getByRole('heading', { name: 'Track your first dream' })).toBeVisible();
     await expect(appPage.getByText('dream-tracker.json')).toBeVisible();
 
     expect(await readSavedFile(appPage)).toMatchObject({
@@ -38,7 +38,7 @@ test.describe('onboarding with File System Access', () => {
   test('opening an existing file loads its contents', async ({ appPage }) => {
     await createProfile(appPage, 'Alex');
     await appPage.reload();
-    await expect(appPage.getByRole('heading', { name: 'Your dreams' })).toBeVisible();
+    await expect(appPage.getByRole('heading', { name: 'Track your first dream' })).toBeVisible();
   });
 
   test('logs nothing to the console', async ({ appPage, consoleErrors }) => {
@@ -62,7 +62,7 @@ test.describe('onboarding without File System Access', () => {
     await downloadPage.getByLabel('Your name').fill('Bo');
     await downloadPage.getByRole('button', { name: 'Continue' }).click();
 
-    await expect(downloadPage.getByRole('heading', { name: 'Your dreams' })).toBeVisible();
+    await expect(downloadPage.getByRole('heading', { name: 'Track your first dream' })).toBeVisible();
     await expect(downloadPage.getByText('Saved')).toBeVisible();
   });
 });

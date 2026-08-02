@@ -1,28 +1,38 @@
+/*
+ * Control-surface palette: the aged cream chassis and grey rubber pads of an
+ * Akai MPC, with the signal red reserved for indicators the way hardware uses
+ * an LED. The contribution grid is the pad grid, so the chart is lit pads on a
+ * panel rather than a dark web widget.
+ */
 :root {
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
     sans-serif;
+  /* Instrumentation reads in monospace: dates, durations, percentages, labels. */
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Segoe UI Mono', Menlo, Consolas,
+    monospace;
 
-  --color-bg: #f4f5f7;
-  --color-surface: #ffffff;
-  --color-surface-muted: #fafbfc;
-  --color-border: #d8dce2;
-  --color-text: #1b1f24;
-  --color-text-muted: #626b75;
+  --color-bg: #ddd8cb;
+  --color-panel: #ede9df;
+  --color-panel-muted: #e6e1d5;
+  --color-well: #ded9cb;
+  --color-pad: #c6c0b0;
+  --color-line: #c9c3b3;
+  --color-line-strong: #b3ac99;
 
-  --color-accent: #3aa0ff;
-  --color-accent-text: #ffffff;
-  --color-positive: #6fdc8c;
-  --color-positive-text: #10361d;
-  --color-danger: #f08b7a;
-  --color-danger-text: #4a1409;
+  --color-ink: #1f1d19;
+  --color-ink-soft: #5c574d;
 
-  --color-chart-bg: #0d1117;
-  --color-chart-text: #c9d1d9;
-  --color-chart-cell-empty: #161b22;
+  --color-graphite: #33312c;
+  --color-graphite-hover: #45423b;
+  --color-on-graphite: #f2efe6;
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  --color-signal: #c2352a;
+  --color-signal-soft: #e6d4cf;
+  --color-amber: #c07d1c;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
   --radius-pill: 999px;
 
   --space-1: 4px;
@@ -31,7 +41,13 @@
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
+  --space-7: 48px;
 
-  --shadow-card: 0 1px 2px rgb(16 24 40 / 6%), 0 8px 24px rgb(16 24 40 / 6%);
-  --shadow-modal: 0 16px 48px rgb(16 24 40 / 18%);
+  /* Hardware does not float. Depth comes from insets and hairlines. */
+  --shadow-panel: 0 1px 0 rgb(255 255 255 / 60%) inset, 0 1px 2px rgb(31 29 25 / 8%);
+  --shadow-well: 0 1px 2px rgb(31 29 25 / 14%) inset;
+  --shadow-modal: 0 12px 32px rgb(31 29 25 / 22%);
+
+  --label: 11px / 1.4 var(--font-mono);
+  --label-tracking: 0.12em;
 }

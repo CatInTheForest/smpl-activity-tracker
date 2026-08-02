@@ -103,7 +103,8 @@ test('a __proto__ key in the file cannot pollute Object.prototype', async ({ app
     '{"profileName":"Alex","schemaVersion":1,"activities":[],"__proto__":{"polluted":"yes"}}',
   );
 
-  await expect(appPage.getByRole('heading', { name: 'Your dreams' })).toBeVisible();
+  // The file is valid but has no activities, so the empty state takes over.
+  await expect(appPage.getByRole('heading', { name: 'Track your first dream' })).toBeVisible();
   expect(
     await appPage.evaluate(() => ({} as Record<string, unknown>).polluted),
   ).toBeUndefined();

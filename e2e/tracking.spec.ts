@@ -79,12 +79,12 @@ test.describe('dreams', () => {
     await appPage.getByRole('button', { name: 'Delete', exact: true }).click();
     await appPage.getByRole('button', { name: 'Delete dream' }).click();
 
-    await expect(appPage.getByText('No dreams yet')).toBeVisible();
+    await expect(appPage.getByRole('heading', { name: 'Track your first dream' })).toBeVisible();
   });
 
   test('rejects an empty title and an impossible goal', async ({ appPage }) => {
     await createProfile(appPage);
-    await appPage.getByRole('button', { name: 'Add dream' }).click();
+    await appPage.getByRole('button', { name: 'Add your first dream' }).click();
     const dialog = appPage.getByRole('dialog', { name: 'Add dream' });
 
     await dialog.getByRole('button', { name: 'Add dream', exact: true }).click();
@@ -115,7 +115,7 @@ test.describe('logging time', () => {
 
     await expect(appPage.getByText('1 active day in')).toBeVisible();
     // Level 4 is the pure activity color.
-    await expect(cell(appPage)).toHaveCSS('background-color', 'rgb(64, 196, 99)');
+    await expect(cell(appPage)).toHaveCSS('background-color', 'rgb(78, 154, 81)');
   });
 
   test('shows every session for a day, with its notes', async ({ appPage }) => {
@@ -175,7 +175,7 @@ test.describe('logging time', () => {
     await createProfile(appPage);
     await addDream(appPage, { title: 'Guitar' });
 
-    await appPage.getByRole('button', { name: /Add info about activity/ }).click();
+    await appPage.getByRole('button', { name: 'Log time' }).click();
     const dialog = appPage.getByRole('dialog', { name: 'Activity meter' });
 
     await dialog.getByRole('button', { name: 'Add activity' }).click();
@@ -190,7 +190,7 @@ test.describe('logging time', () => {
   test('caps the date input at today', async ({ appPage }) => {
     await createProfile(appPage);
     await addDream(appPage, { title: 'Guitar' });
-    await appPage.getByRole('button', { name: /Add info about activity/ }).click();
+    await appPage.getByRole('button', { name: 'Log time' }).click();
 
     await expect(appPage.getByLabel('Date', { exact: true })).toHaveAttribute('max', TODAY);
   });

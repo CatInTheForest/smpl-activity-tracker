@@ -65,13 +65,13 @@ test.describe('browsers without writable files', () => {
     await downloadPage.getByRole('button', { name: 'Create new file' }).click();
     await downloadPage.getByLabel('Your name').fill('Bo');
     await downloadPage.getByRole('button', { name: 'Continue' }).click();
-    await expect(downloadPage.getByRole('heading', { name: 'Your dreams' })).toBeVisible();
+    await expect(downloadPage.getByRole('heading', { name: 'Track your first dream' })).toBeVisible();
 
     await downloadPage.reload();
 
     await expect(downloadPage.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
     await downloadPage.getByRole('button', { name: 'Continue with saved copy' }).click();
-    await expect(downloadPage.getByRole('heading', { name: 'Your dreams' })).toBeVisible();
+    await expect(downloadPage.getByRole('heading', { name: 'Track your first dream' })).toBeVisible();
   });
 
   test('saving is manual and downloads the file', async ({ downloadPage }) => {
@@ -82,7 +82,7 @@ test.describe('browsers without writable files', () => {
     const saveButton = downloadPage.getByRole('button', { name: 'Save file' });
     await expect(saveButton).toBeDisabled();
 
-    await downloadPage.getByRole('button', { name: 'Add dream' }).click();
+    await downloadPage.getByRole('button', { name: 'Add your first dream' }).click();
     const dialog = downloadPage.getByRole('dialog', { name: 'Add dream' });
     await dialog.getByLabel('Title of your dream').fill('Guitar');
     await dialog.getByRole('button', { name: 'Add dream', exact: true }).click();

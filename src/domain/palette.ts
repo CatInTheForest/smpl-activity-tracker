@@ -1,31 +1,32 @@
 /**
- * Curated palette. Every color is legible against the dark chart card and the
- * light activity list, so the user cannot pick an unreadable value.
+ * Pad colors. Each one has to read as a lit rubber pad on the cream panel, so
+ * they are saturated but earthy rather than neon: a screen-bright hue floats
+ * off a warm background instead of sitting in it.
  */
 export const PALETTE = [
-  '#40c463',
-  '#2f9e44',
-  '#12b886',
-  '#0ca678',
-  '#4dabf7',
-  '#1c7ed6',
-  '#5c7cfa',
-  '#4c6ef5',
-  '#9775fa',
-  '#7950f2',
-  '#e599f7',
-  '#cc5de8',
-  '#ff8787',
-  '#f03e3e',
-  '#ffa94d',
-  '#f59f00',
+  '#4e9a51',
+  '#35703c',
+  '#2f8a6f',
+  '#1f6d63',
+  '#2f7da8',
+  '#2a5c8f',
+  '#4a5da8',
+  '#5a4f9e',
+  '#7a4a97',
+  '#95468a',
+  '#a8437a',
+  '#a83f5a',
+  '#b04a34',
+  '#a3661f',
+  '#8c7420',
+  '#6b7a2c',
 ] as const;
 
-/** Background of a day with no logged time (matches the dark chart card). */
-export const CELL_EMPTY_COLOR = '#161b22';
+/** An unlit pad: the color of a day with no logged time. */
+export const CELL_EMPTY_COLOR = '#c6c0b0';
 
-/** How far each level sits between the empty-cell color and the base color. */
-const LEVEL_RATIOS = [0, 0.3, 0.55, 0.8, 1] as const;
+/** How far each level sits between the unlit pad and the base color. */
+const LEVEL_RATIOS = [0, 0.35, 0.6, 0.82, 1] as const;
 
 function hexToRgb(hex: string): [number, number, number] {
   const value = Number.parseInt(hex.slice(1), 16);
@@ -42,8 +43,10 @@ export function randomPaletteColor(): string {
 }
 
 /**
- * Blend the activity color toward the empty-cell color. Level 4 (target met or
- * exceeded) is the pure activity color; lower levels are progressively fainter.
+ * Blend the activity color toward the unlit pad. Level 4 (target met or
+ * exceeded) is the pure activity color; lower levels read as a pad lit dimly.
+ * Level 1 starts well clear of the unlit color so a short session is still
+ * visible on the panel.
  */
 export function shadeForLevel(baseHex: string, level: 0 | 1 | 2 | 3 | 4): string {
   if (level === 0) return CELL_EMPTY_COLOR;

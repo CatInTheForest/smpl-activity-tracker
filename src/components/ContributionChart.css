@@ -1,55 +1,73 @@
 .chart-card {
-  background: var(--color-chart-bg);
-  color: var(--color-chart-text);
-  border-radius: var(--radius-md);
-  padding: var(--space-4);
+  background: var(--color-panel);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  padding: var(--space-4) var(--space-5) var(--space-5);
 }
 
 .chart-header {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--space-4);
   margin-bottom: var(--space-4);
 }
 
+/* Reads as a panel readout: monospaced, uppercase, tracked out. */
 .chart-title {
   margin: 0;
-  font-size: 16px;
-  font-weight: 500;
+  font: var(--label);
+  font-size: 12px;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
 }
 
 .chart-year-nav {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 
 .chart-year-button {
-  padding: 2px var(--space-3);
-  background: transparent;
-  border-color: rgb(255 255 255 / 18%);
-  color: var(--color-chart-text);
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  line-height: 1;
+  font-family: var(--font-mono);
+  border-radius: var(--radius-sm);
 }
 
 .chart-year {
-  min-width: 4ch;
+  min-width: 5ch;
   text-align: center;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  font-size: 13px;
 }
 
+/* The grid sits in a recessed well, the way a pad bank is inset into a panel. */
 .chart-scroll {
   overflow-x: auto;
-  padding-bottom: var(--space-2);
+  background: var(--color-well);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-well);
+  padding: var(--space-3);
 }
 
 .chart-months {
   display: grid;
-  gap: 3px;
-  margin-left: 32px;
+  gap: 2px;
+  margin-left: 30px;
   margin-bottom: var(--space-2);
-  font-size: 11px;
-  color: var(--color-chart-text);
+  font: var(--label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
 }
 
 .chart-month {
@@ -64,10 +82,13 @@
 .chart-weekdays {
   display: grid;
   grid-template-rows: repeat(7, 12px);
-  gap: 3px;
-  width: 24px;
+  gap: 2px;
+  width: 22px;
+  font: var(--label);
   font-size: 10px;
-  color: var(--color-chart-text);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
 }
 
 .chart-weekday {
@@ -78,7 +99,7 @@
   display: grid;
   grid-auto-flow: column;
   grid-template-rows: repeat(7, 12px);
-  gap: 3px;
+  gap: 2px;
 }
 
 .chart-cell {
@@ -87,12 +108,18 @@
   padding: 0;
   border: none;
   border-radius: 2px;
-  background: var(--color-chart-cell-empty);
+  background: var(--color-pad);
+  box-shadow: none;
 }
 
 button.chart-cell:hover {
-  outline: 1px solid rgb(255 255 255 / 55%);
-  filter: none;
+  background: var(--color-pad);
+  outline: 1px solid var(--color-ink);
+  outline-offset: 1px;
+}
+
+button.chart-cell:active {
+  box-shadow: none;
 }
 
 .chart-cell-pad {
@@ -105,7 +132,10 @@ button.chart-cell:hover {
   justify-content: space-between;
   gap: var(--space-4);
   margin-top: var(--space-3);
-  font-size: 12px;
+  font: var(--label);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
 }
 
 .chart-legend {

@@ -1,6 +1,6 @@
 .screen {
   min-height: 100vh;
-  padding: var(--space-6);
+  padding: var(--space-6) var(--space-4);
 }
 
 .screen-centered {
@@ -10,38 +10,46 @@
 }
 
 .card {
-  background: var(--color-surface);
+  background: var(--color-panel);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-panel);
   padding: var(--space-6);
 }
 
 .screen-card {
-  width: min(520px, 100%);
+  width: min(480px, 100%);
 }
 
 .screen-title {
   margin: 0 0 var(--space-2);
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
 .screen-subtitle {
   margin: 0 0 var(--space-5);
-  color: var(--color-text-muted);
+  color: var(--color-ink-soft);
 }
 
 .screen-note {
   margin-top: var(--space-5);
   padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border);
-  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-ink-soft);
   font-size: 13px;
 }
 
 .onboarding-actions {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.onboarding-actions button {
+  justify-content: center;
+  padding: var(--space-3) var(--space-5);
+  font-size: 15px;
 }

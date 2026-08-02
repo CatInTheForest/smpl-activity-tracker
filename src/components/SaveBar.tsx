@@ -16,7 +16,15 @@ export function SaveBar() {
       <span className="save-file" title={state.fileName ?? undefined}>
         {state.fileName ?? 'No file'}
       </span>
-      <span className={`save-status${saveStatus === 'error' ? ' save-status-error' : ''}`}>
+      <span
+        className={[
+          'save-status',
+          saveStatus === 'error' ? 'save-status-error' : '',
+          state.dirty && saveStatus !== 'error' ? 'save-status-dirty' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
         {statusText()}
       </span>
       {adapter.isAutosaveCapable ? null : (

@@ -75,9 +75,10 @@ describe('ActivityList', () => {
     expect(props.onAdd).toHaveBeenCalledTimes(1);
   });
 
-  it('shows an empty state with no activities', () => {
+  it('renders no rows without activities, leaving the empty state to its owner', () => {
     renderList({ activities: [], selectedId: null });
-    expect(screen.getByText(/no dreams yet/i)).toBeInTheDocument();
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+    expect(screen.getByRole('button', { name: 'Add dream' })).toBeInTheDocument();
   });
 
   it('renders titles as text, never as markup', () => {

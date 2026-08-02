@@ -1,7 +1,7 @@
 .activity-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
   min-width: 0;
 }
 
@@ -9,28 +9,28 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .activity-list-title {
   margin: 0;
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font: var(--label);
+  font-size: 12px;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
 }
 
 .activity-add {
-  width: 44px;
-  height: 44px;
+  width: 28px;
+  height: 28px;
   padding: 0;
-  border-radius: var(--radius-md);
-  font-size: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 16px;
   line-height: 1;
-}
-
-.activity-empty {
-  color: var(--color-text-muted);
-  margin: 0;
 }
 
 .activity-items {
@@ -39,22 +39,28 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: var(--color-surface);
+  background: var(--color-panel);
+  box-shadow: var(--shadow-panel);
 }
 
 .activity-item {
   display: flex;
   align-items: stretch;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .activity-item:last-child {
   border-bottom: none;
 }
 
+/*
+ * A channel strip: a color chip on the left edge marks the track, the way a
+ * mixer labels a channel. The selected row is recessed, not repainted, so the
+ * activity color stays the only color in the list.
+ */
 .activity-button {
   flex: 1;
   display: flex;
@@ -63,24 +69,27 @@
   border: none;
   border-radius: 0;
   background: transparent;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3);
   text-align: left;
   min-width: 0;
 }
 
 .activity-button.selected {
+  background: var(--color-well);
+  box-shadow: var(--shadow-well);
   font-weight: 600;
 }
 
-.activity-swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: var(--radius-pill);
-  flex-shrink: 0;
+.activity-button.selected:hover {
+  background: var(--color-well);
 }
 
-.activity-button.selected .activity-swatch {
-  background: rgb(0 0 0 / 35%) !important;
+.activity-swatch {
+  width: 4px;
+  align-self: stretch;
+  min-height: 18px;
+  border-radius: 1px;
+  flex-shrink: 0;
 }
 
 .activity-name {
@@ -91,9 +100,11 @@
 
 .activity-edit {
   border: none;
-  border-left: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-line);
   border-radius: 0;
-  padding: var(--space-3) var(--space-4);
-  color: var(--color-text-muted);
-  font-size: 13px;
+  padding: var(--space-3);
+  color: var(--color-ink-soft);
+  font: var(--label);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
 }

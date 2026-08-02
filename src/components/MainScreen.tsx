@@ -7,6 +7,7 @@ import { ActivityList } from './ActivityList';
 import { ActivityMeterModal, type EntryFormValues } from './ActivityMeterModal';
 import { ContributionChart } from './ContributionChart';
 import { DayDetailsModal } from './DayDetailsModal';
+import { EmptyState } from './EmptyState';
 import { GeneralNotes } from './GeneralNotes';
 import { SaveBar } from './SaveBar';
 import './MainScreen.css';
@@ -88,6 +89,26 @@ export function MainScreen() {
     closeModal();
   }
 
+  // With nothing tracked yet, the two-column layout is mostly empty space and
+  // two competing "nothing here" messages. One centered invitation instead.
+  if (activities.length === 0) {
+    return (
+      <main className="main-screen">
+        <SaveBar />
+        <EmptyState onAdd={() => setModal({ kind: 'activity-form', activityId: null })} />
+
+        {modal.kind === 'activity-form' ? (
+          <ActivityFormModal
+            activity={null}
+            onSubmit={handleActivitySubmit}
+            onDelete={handleActivityDelete}
+            onClose={closeModal}
+          />
+        ) : null}
+      </main>
+    );
+  }
+
   return (
     <main className="main-screen">
       <SaveBar />
@@ -114,10 +135,10 @@ export function MainScreen() {
 
               <button
                 type="button"
-                className="accent log-button"
+                className="primary rec log-button"
                 onClick={() => setModal({ kind: 'entry-form', entryId: null })}
               >
-                Add info about activity to Activity meter
+                Log time
               </button>
 
               <GeneralNotes

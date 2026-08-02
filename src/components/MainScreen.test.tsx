@@ -79,7 +79,7 @@ describe('layout', () => {
       </AppProvider>,
     );
 
-    expect(await screen.findByText(/no dreams yet/i)).toBeInTheDocument();
+    expect(await screen.findByText(/track your first dream/i)).toBeInTheDocument();
     expect(screen.queryByLabelText(/activity chart/i)).not.toBeInTheDocument();
   });
 });
@@ -120,7 +120,7 @@ describe('activity management', () => {
     await userEvent.click(screen.getByRole('button', { name: /^delete$/i }));
     await userEvent.click(screen.getByRole('button', { name: /delete dream/i }));
 
-    await waitFor(() => expect(screen.getByText(/no dreams yet/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/track your first dream/i)).toBeInTheDocument());
   });
 });
 
@@ -128,7 +128,7 @@ describe('logging activity', () => {
   it('logs a session from the main button and reflects it in the chart', async () => {
     await renderMain();
 
-    await userEvent.click(screen.getByRole('button', { name: /add info about activity/i }));
+    await userEvent.click(screen.getByRole('button', { name: 'Log time' }));
     await userEvent.clear(screen.getByLabelText(/minutes spent/i));
     await userEvent.type(screen.getByLabelText(/minutes spent/i), '45');
     await userEvent.click(screen.getByRole('button', { name: /add activity/i }));

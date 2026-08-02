@@ -85,19 +85,22 @@ export function todayIso(): string {
   return `${now.getFullYear()}-${month}-${day}`;
 }
 
-/** Walks onboarding to a usable profile. */
+/** Walks onboarding to a usable profile, which lands on the empty state. */
 export async function createProfile(page: Page, name = 'Alex') {
   await page.getByRole('button', { name: 'Create new file' }).click();
   await page.getByLabel('Your name').fill(name);
   await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByRole('heading', { name: 'Your dreams' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Track your first dream' })).toBeVisible();
 }
 
 export async function addDream(
   page: Page,
   { title, hours = '1', minutes = '0' }: { title: string; hours?: string; minutes?: string },
 ) {
-  await page.getByRole('button', { name: 'Add dream' }).click();
+  // The empty state offers one big invitation; afterwards it is the list's "+".
+  const invitation = page.getByRole('button', { name: 'Add your first dream' });
+  const listButton = page.getByRole('button', { name: 'Add dream' });
+  await ((await invitation.count()) > 0 ? invitation : listButton).click();
   const dialog = page.getByRole('dialog', { name: 'Add dream' });
   await dialog.getByLabel('Title of your dream').fill(title);
   await dialog.getByLabel('Hours').fill(hours);
@@ -110,7 +113,7 @@ export async function logSession(
   page: Page,
   { hours = '0', minutes, note }: { hours?: string; minutes: string; note?: string },
 ) {
-  await page.getByRole('button', { name: /Add info about activity/ }).click();
+  await page.getByRole('button', { name: 'Log time' }).click();
   const dialog = page.getByRole('dialog', { name: 'Activity meter' });
   await dialog.getByLabel('Hours').fill(hours);
   await dialog.getByLabel('Minutes spent').fill(minutes);

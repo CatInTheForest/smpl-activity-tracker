@@ -20,19 +20,14 @@ export function ActivityList({
     <section className="activity-list" aria-label="Your dreams">
       <header className="activity-list-header">
         <h1 className="activity-list-title">Your dreams</h1>
-        <button
-          type="button"
-          className="primary activity-add"
-          onClick={onAdd}
-          aria-label="Add dream"
-        >
+        {/* Quiet on purpose: once dreams exist, adding another is a secondary
+            act, and the signal LED belongs to the record control. */}
+        <button type="button" className="activity-add" onClick={onAdd} aria-label="Add dream">
           +
         </button>
       </header>
 
-      {activities.length === 0 ? (
-        <p className="activity-empty">No dreams yet. Add your first one to start tracking.</p>
-      ) : (
+      {activities.length === 0 ? null : (
         <ul className="activity-items">
           {activities.map((activity) => {
             const isSelected = activity.id === selectedId;
@@ -41,7 +36,6 @@ export function ActivityList({
                 <button
                   type="button"
                   className={`activity-button${isSelected ? ' selected' : ''}`}
-                  style={isSelected ? { background: activity.color } : undefined}
                   aria-current={isSelected ? 'true' : undefined}
                   onClick={() => onSelect(activity.id)}
                 >

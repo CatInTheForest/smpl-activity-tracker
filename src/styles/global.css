@@ -7,79 +7,136 @@
 body {
   margin: 0;
   background: var(--color-bg);
-  color: var(--color-text);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Silkscreen label: the small uppercase text printed beside a control. */
+.label {
+  font: var(--label);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
 }
 
 button {
   font: inherit;
   cursor: pointer;
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  padding: var(--space-2) var(--space-5);
-  background: var(--color-surface);
-  color: var(--color-text);
-  transition: filter 120ms ease;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-panel);
+  color: var(--color-ink);
+  transition: background-color 120ms ease, border-color 120ms ease;
 }
 
 button:hover:not(:disabled) {
-  filter: brightness(0.96);
+  background: var(--color-panel-muted);
+}
+
+button:active:not(:disabled) {
+  box-shadow: var(--shadow-well);
 }
 
 button:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
+/* Primary control: a graphite key, not a colored slab. */
 button.primary {
-  background: var(--color-positive);
-  color: var(--color-positive-text);
+  background: var(--color-graphite);
+  border-color: var(--color-graphite);
+  color: var(--color-on-graphite);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
 }
 
-button.accent {
-  background: var(--color-accent);
-  color: var(--color-accent-text);
+button.primary:hover:not(:disabled) {
+  background: var(--color-graphite-hover);
+}
+
+/*
+ * The signal LED is deliberately rare: it marks the controls that commit
+ * something to the file. Putting it on every primary button would turn an
+ * indicator into decoration.
+ */
+button.rec::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-signal);
+  box-shadow: 0 0 6px rgb(194 53 42 / 70%);
+  flex-shrink: 0;
+}
+
+button.rec:disabled::before {
+  background: var(--color-line-strong);
+  box-shadow: none;
 }
 
 button.danger {
-  background: var(--color-danger);
-  color: var(--color-danger-text);
+  background: var(--color-panel);
+  border-color: var(--color-signal);
+  color: var(--color-signal);
+}
+
+button.danger:hover:not(:disabled) {
+  background: var(--color-signal-soft);
 }
 
 button.ghost {
   background: transparent;
-  border-color: var(--color-border);
 }
 
 input,
 textarea {
   font: inherit;
   color: inherit;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  padding: var(--space-2) var(--space-4);
+  background: var(--color-well);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-well);
+  padding: var(--space-2) var(--space-3);
   width: 100%;
 }
 
+input[type='number'],
+input[type='date'],
+input[type='time'] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='file'] {
+  box-shadow: none;
+  background: transparent;
+  border-style: dashed;
+  padding: var(--space-3);
+}
+
 textarea {
-  border-radius: var(--radius-md);
   resize: vertical;
   min-height: 120px;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-signal);
   outline-offset: 2px;
 }
 
 label {
   display: block;
-  margin-bottom: var(--space-1);
-  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+  font: var(--label);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
 }
 
 .field {
@@ -87,8 +144,8 @@ label {
 }
 
 .field-error {
-  color: #b42318;
-  margin-top: var(--space-1);
+  color: var(--color-signal);
+  margin-top: var(--space-2);
   font-size: 13px;
 }
 
@@ -99,4 +156,13 @@ label {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
