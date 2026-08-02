@@ -1,4 +1,5 @@
 import { FileRecovery } from './components/FileRecovery';
+import { MainScreen } from './components/MainScreen';
 import { Onboarding } from './components/Onboarding';
 import { AppProvider, useApp } from './state/AppContext';
 
@@ -16,8 +17,7 @@ function Router() {
     case 'error':
       return <Onboarding />;
     default:
-      // 'ready' — replaced by the main screen in Task 19.
-      return <main className="screen">Ready</main>;
+      return <MainScreen />;
   }
 }
 
