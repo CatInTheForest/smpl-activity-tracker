@@ -22,7 +22,7 @@ interface FakeHandleOptions {
 }
 
 function fakeHandle({
-  name = 'dream-tracker.json',
+  name = 'activity-tracker.json',
   contents = '',
   permission = 'granted',
 }: FakeHandleOptions = {}) {
@@ -65,7 +65,7 @@ describe('tryRestore', () => {
     if (result.status === 'ready') {
       expect(result.data.profileName).toBe('Alex');
       expect(result.fromCache).toBe(false);
-      expect(result.fileName).toBe('dream-tracker.json');
+      expect(result.fileName).toBe('activity-tracker.json');
     }
   });
 
@@ -75,7 +75,7 @@ describe('tryRestore', () => {
 
     const result = await createFileSystemAccessAdapter().tryRestore();
 
-    expect(result).toEqual({ status: 'needs-permission', fileName: 'dream-tracker.json' });
+    expect(result).toEqual({ status: 'needs-permission', fileName: 'activity-tracker.json' });
   });
 
   it('returns none and forgets the handle when the file is gone', async () => {

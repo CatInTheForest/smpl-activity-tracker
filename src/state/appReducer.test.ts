@@ -20,7 +20,7 @@ function readyState(overrides: Partial<AppState> = {}): AppState {
     status: 'ready',
     data: { ...createEmptyAppData('Alex'), activities: [activity] },
     selectedActivityId: 'a1',
-    fileName: 'dream-tracker.json',
+    fileName: 'activity-tracker.json',
     dirty: false,
     ...overrides,
   };
@@ -67,6 +67,14 @@ describe('bootstrap actions', () => {
     const next = appReducer(initialState, { type: 'SET_ERROR', message: 'boom' });
     expect(next.status).toBe('error');
     expect(next.errorMessage).toBe('boom');
+  });
+
+  it('SET_ERROR keeps a loaded file on screen instead of navigating away', () => {
+    const next = appReducer(readyState(), { type: 'SET_ERROR', message: 'that file is broken' });
+
+    expect(next.status).toBe('ready');
+    expect(next.data?.activities).toHaveLength(1);
+    expect(next.errorMessage).toBe('that file is broken');
   });
 });
 

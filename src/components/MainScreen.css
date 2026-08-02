@@ -54,6 +54,7 @@
 /* Status strip along the top edge of the panel. */
 .save-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
   font: var(--label);
@@ -95,8 +96,35 @@
   background: var(--color-signal);
 }
 
-.save-bar button {
+/* Takes a line of its own under the strip, so it cannot be missed. */
+.save-bar-error {
+  flex-basis: 100%;
+  margin: 0;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.save-bar-controls {
   margin-left: auto;
-  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.save-bar-controls button {
+  font: var(--label);
   letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding: var(--space-1) var(--space-3);
+}
+
+@media (max-width: 640px) {
+  .save-bar {
+    flex-wrap: wrap;
+  }
+
+  .save-bar-controls {
+    margin-left: 0;
+    width: 100%;
+  }
 }

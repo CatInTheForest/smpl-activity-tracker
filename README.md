@@ -1,6 +1,6 @@
-# Dream Tracker
+# Activity Tracker
 
-Track daily time spent on the activities ("dreams") you care about, and see the
+Track daily time spent on the activities you care about, and see the
 year at a glance as a GitHub-style contribution chart.
 
 Everything runs in your browser. Your data lives in a single JSON file on your
@@ -25,9 +25,10 @@ data file or open an existing one.
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Start the dev server |
+| `npm start` | Build and open the finished app |
+| `npm run dev` | Start the dev server, with hot reload |
 | `npm run build` | Type-check and build for production |
-| `npm run preview` | Serve the production build |
+| `npm run preview` | Serve an existing production build |
 | `npm test` | Run the unit suite once |
 | `npm run test:watch` | Run unit tests in watch mode |
 | `npm run test:e2e` | Run the functional suite in a real browser |
@@ -37,6 +38,35 @@ data file or open an existing one.
 
 First run of the functional suite needs the browser binary once:
 `npx playwright install chromium`.
+
+## Hosting it
+
+`npm run build` produces a `dist/` folder of plain static files. Nothing on the
+server side is needed to run them — but they do have to be *served*, over
+`http://` or `https://`. Opening `dist/index.html` straight from disk does not
+work: browsers refuse to load ES modules from a `file://` origin, and the file
+picker is unavailable there too.
+
+So either serve `dist/` locally when you want it, or put it somewhere permanent.
+
+### GitHub Pages
+
+The app is a good fit: it is entirely static, and it never sends your data
+anywhere, so hosting the *code* publicly does not expose anything you track.
+Your JSON file stays on your own machine either way.
+
+`.github/workflows/deploy.yml` builds and publishes on every push to `main`,
+after the type check and both test suites pass. To switch it on:
+
+1. Create a repository on GitHub and push this branch to `main`.
+2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
+3. Push. The workflow publishes to `https://<user>.github.io/<repo>/`.
+
+The build reads `BASE_PATH` so assets resolve under the repository subpath; the
+workflow sets it from the repository name, and local builds stay at the root.
+
+Free GitHub Pages requires a public repository. Nothing in this repository
+contains tracked data, so that only publishes the source.
 
 ## Browser support
 

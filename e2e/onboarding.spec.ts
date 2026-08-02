@@ -2,7 +2,7 @@ import { createProfile, expect, readSavedFile, test } from './fixtures';
 
 test.describe('onboarding with File System Access', () => {
   test('offers both ways to start', async ({ appPage }) => {
-    await expect(appPage.getByRole('heading', { name: 'Dream Tracker' })).toBeVisible();
+    await expect(appPage.getByRole('heading', { name: 'Activity Tracker' })).toBeVisible();
     await expect(appPage.getByRole('button', { name: 'Create new file' })).toBeVisible();
     await expect(appPage.getByRole('button', { name: 'Open existing file' })).toBeVisible();
   });
@@ -10,8 +10,8 @@ test.describe('onboarding with File System Access', () => {
   test('creating a profile reaches the main screen and writes the file', async ({ appPage }) => {
     await createProfile(appPage, 'Alex');
 
-    await expect(appPage.getByRole('heading', { name: 'Track your first dream' })).toBeVisible();
-    await expect(appPage.getByText('dream-tracker.json')).toBeVisible();
+    await expect(appPage.getByRole('heading', { name: 'Track your first activity' })).toBeVisible();
+    await expect(appPage.getByText('activity-tracker.json')).toBeVisible();
 
     expect(await readSavedFile(appPage)).toMatchObject({
       profileName: 'Alex',
@@ -38,7 +38,7 @@ test.describe('onboarding with File System Access', () => {
   test('opening an existing file loads its contents', async ({ appPage }) => {
     await createProfile(appPage, 'Alex');
     await appPage.reload();
-    await expect(appPage.getByRole('heading', { name: 'Track your first dream' })).toBeVisible();
+    await expect(appPage.getByRole('heading', { name: 'Track your first activity' })).toBeVisible();
   });
 
   test('logs nothing to the console', async ({ appPage, consoleErrors }) => {
@@ -62,7 +62,7 @@ test.describe('onboarding without File System Access', () => {
     await downloadPage.getByLabel('Your name').fill('Bo');
     await downloadPage.getByRole('button', { name: 'Continue' }).click();
 
-    await expect(downloadPage.getByRole('heading', { name: 'Track your first dream' })).toBeVisible();
+    await expect(downloadPage.getByRole('heading', { name: 'Track your first activity' })).toBeVisible();
     await expect(downloadPage.getByText('Saved')).toBeVisible();
   });
 });

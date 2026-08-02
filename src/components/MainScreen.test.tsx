@@ -43,7 +43,7 @@ async function renderMain(activities: Activity[] = [guitar]) {
       <MainScreen />
     </AppProvider>,
   );
-  await screen.findByRole('heading', { name: /your dreams/i });
+  await screen.findByRole('heading', { name: /your activities/i });
   return adapter;
 }
 
@@ -71,7 +71,7 @@ describe('layout', () => {
     expect(screen.getByLabelText(/general notes/i)).toHaveValue('Duolingo streak');
   });
 
-  it('prompts to add a dream when there are none', async () => {
+  it('prompts to add an activity when there are none', async () => {
     const data: AppData = createEmptyAppData('Alex');
     render(
       <AppProvider adapter={adapterWith(data)}>
@@ -79,28 +79,28 @@ describe('layout', () => {
       </AppProvider>,
     );
 
-    expect(await screen.findByText(/track your first dream/i)).toBeInTheDocument();
+    expect(await screen.findByText(/track your first activity/i)).toBeInTheDocument();
     expect(screen.queryByLabelText(/activity chart/i)).not.toBeInTheDocument();
   });
 });
 
 describe('activity management', () => {
-  it('adds a dream and selects it', async () => {
+  it('adds an activity and selects it', async () => {
     await renderMain();
 
-    await userEvent.click(screen.getByRole('button', { name: /add dream/i }));
+    await userEvent.click(screen.getByRole('button', { name: /add activity/i }));
     await userEvent.type(screen.getByLabelText(/title/i), 'Learning Spanish');
 
-    // The list's "+" button is also labelled "Add dream", so scope to the dialog.
-    const dialog = screen.getByRole('dialog', { name: /add dream/i });
-    await userEvent.click(within(dialog).getByRole('button', { name: /^add dream$/i }));
+    // The list's "+" button is also labelled "Add activity", so scope to the dialog.
+    const dialog = screen.getByRole('dialog', { name: /add activity/i });
+    await userEvent.click(within(dialog).getByRole('button', { name: /^add activity$/i }));
 
     await waitFor(() =>
       expect(screen.getByLabelText(/activity chart for learning spanish/i)).toBeInTheDocument(),
     );
   });
 
-  it('edits a dream title', async () => {
+  it('edits an activity title', async () => {
     await renderMain();
 
     await userEvent.click(screen.getByRole('button', { name: /edit learning guitar/i }));
@@ -113,14 +113,14 @@ describe('activity management', () => {
     );
   });
 
-  it('deletes a dream after confirmation', async () => {
+  it('deletes an activity after confirmation', async () => {
     await renderMain();
 
     await userEvent.click(screen.getByRole('button', { name: /edit learning guitar/i }));
     await userEvent.click(screen.getByRole('button', { name: /^delete$/i }));
-    await userEvent.click(screen.getByRole('button', { name: /delete dream/i }));
+    await userEvent.click(screen.getByRole('button', { name: /delete activity/i }));
 
-    await waitFor(() => expect(screen.getByText(/track your first dream/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/track your first activity/i)).toBeInTheDocument());
   });
 });
 
@@ -131,7 +131,7 @@ describe('logging activity', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Log time' }));
     await userEvent.clear(screen.getByLabelText(/minutes spent/i));
     await userEvent.type(screen.getByLabelText(/minutes spent/i), '45');
-    await userEvent.click(screen.getByRole('button', { name: /add activity/i }));
+    await userEvent.click(screen.getByRole('button', { name: /add session/i }));
 
     // 30 existing + 45 new = 1h 15m against a 1h goal.
     await waitFor(() =>
@@ -158,7 +158,7 @@ describe('logging activity', () => {
 
     await userEvent.clear(screen.getByLabelText(/minutes spent/i));
     await userEvent.type(screen.getByLabelText(/minutes spent/i), '50');
-    await userEvent.click(screen.getByRole('button', { name: /save activity/i }));
+    await userEvent.click(screen.getByRole('button', { name: /save session/i }));
 
     await waitFor(() =>
       expect(

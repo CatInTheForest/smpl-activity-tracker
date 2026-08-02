@@ -97,7 +97,11 @@ export function appReducer(state: AppState, action: AppAction): AppState {
       return { ...initialState, status: 'onboarding' };
 
     case 'SET_ERROR':
-      return { ...state, status: 'error', errorMessage: action.message };
+      // With a file already open, a failure (say, picking a broken file to
+      // switch to) must not throw away the working screen. Report it in place.
+      return state.status === 'ready'
+        ? { ...state, errorMessage: action.message }
+        : { ...state, status: 'error', errorMessage: action.message };
 
     case 'SELECT_ACTIVITY':
       return { ...state, selectedActivityId: action.activityId };

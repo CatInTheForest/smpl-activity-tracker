@@ -102,6 +102,10 @@
   gap: 2px;
 }
 
+/*
+ * A pad lights by mixing the activity color into the current theme's unlit
+ * pad, so the same markup reads correctly on a cream panel or a dark rack.
+ */
 .chart-cell {
   width: 12px;
   height: 12px;
@@ -112,8 +116,23 @@
   box-shadow: none;
 }
 
+.chart-cell[data-level='1'] {
+  background: color-mix(in srgb, var(--cell-color) 35%, var(--color-pad));
+}
+
+.chart-cell[data-level='2'] {
+  background: color-mix(in srgb, var(--cell-color) 60%, var(--color-pad));
+}
+
+.chart-cell[data-level='3'] {
+  background: color-mix(in srgb, var(--cell-color) 82%, var(--color-pad));
+}
+
+.chart-cell[data-level='4'] {
+  background: var(--cell-color);
+}
+
 button.chart-cell:hover {
-  background: var(--color-pad);
   outline: 1px solid var(--color-ink);
   outline-offset: 1px;
 }

@@ -61,7 +61,7 @@ export function parseAppData(raw: unknown): ParseResult {
     return {
       ok: false,
       error:
-        `This file was created by a newer version of Dream Tracker ` +
+        `This file was created by a newer version of Activity Tracker ` +
         `(format v${version}, this app supports v${CURRENT_SCHEMA_VERSION}). ` +
         `Update the app to open it.`,
     };
@@ -72,7 +72,7 @@ export function parseAppData(raw: unknown): ParseResult {
     const first = result.error.issues[0];
     const path = first?.path.join('.') ?? '';
     const detail = first ? `${path ? `${path}: ` : ''}${first.message}` : 'unknown issue';
-    return { ok: false, error: `This file is not a valid Dream Tracker file (${detail}).` };
+    return { ok: false, error: `This file is not a valid Activity Tracker file (${detail}).` };
   }
 
   return { ok: true, data: result.data };

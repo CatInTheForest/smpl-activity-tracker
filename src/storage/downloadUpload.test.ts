@@ -48,7 +48,7 @@ describe('createNew', () => {
     const result = await createDownloadUploadAdapter().createNew('Alex');
 
     expect(result.data.profileName).toBe('Alex');
-    expect(result.fileName).toBe('dream-tracker.json');
+    expect(result.fileName).toBe('activity-tracker.json');
     expect(JSON.parse(localStorage.getItem(CACHE_KEY)!).data.profileName).toBe('Alex');
   });
 });
@@ -92,7 +92,7 @@ describe('readFileAsAppData', () => {
     await expect(readFileAsAppData(file)).rejects.toBeInstanceOf(StorageError);
   });
 
-  it('rejects JSON that is not a Dream Tracker file', async () => {
+  it('rejects JSON that is not a Activity Tracker file', async () => {
     const file = new File(['{"a":1}'], 'a.json', { type: 'application/json' });
     await expect(readFileAsAppData(file)).rejects.toBeInstanceOf(StorageError);
   });

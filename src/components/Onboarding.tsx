@@ -27,7 +27,7 @@ export function Onboarding() {
   return (
     <main className="screen screen-centered">
       <div className="card screen-card">
-        <h1 className="screen-title">Dream Tracker</h1>
+        <h1 className="screen-title">Activity Tracker</h1>
         <p className="screen-subtitle">
           Your data lives in a single JSON file on your own computer. Nothing is uploaded anywhere.
         </p>

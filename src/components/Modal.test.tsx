@@ -6,19 +6,19 @@ import { Modal } from './Modal';
 describe('Modal', () => {
   it('renders its title and children', () => {
     render(
-      <Modal title="Add dream" onClose={vi.fn()}>
+      <Modal title="Add activity" onClose={vi.fn()}>
         <p>Body content</p>
       </Modal>,
     );
 
-    expect(screen.getByRole('dialog', { name: 'Add dream' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Add activity' })).toBeInTheDocument();
     expect(screen.getByText('Body content')).toBeInTheDocument();
   });
 
   it('closes on the close button', async () => {
     const onClose = vi.fn();
     render(
-      <Modal title="Add dream" onClose={onClose}>
+      <Modal title="Add activity" onClose={onClose}>
         body
       </Modal>,
     );
@@ -31,7 +31,7 @@ describe('Modal', () => {
   it('closes on Escape', async () => {
     const onClose = vi.fn();
     render(
-      <Modal title="Add dream" onClose={onClose}>
+      <Modal title="Add activity" onClose={onClose}>
         body
       </Modal>,
     );
@@ -44,7 +44,7 @@ describe('Modal', () => {
   it('closes when the backdrop is clicked but not when the panel is', async () => {
     const onClose = vi.fn();
     render(
-      <Modal title="Add dream" onClose={onClose}>
+      <Modal title="Add activity" onClose={onClose}>
         body
       </Modal>,
     );
@@ -58,7 +58,7 @@ describe('Modal', () => {
 
   it('moves focus into the dialog on mount', () => {
     render(
-      <Modal title="Add dream" onClose={vi.fn()}>
+      <Modal title="Add activity" onClose={vi.fn()}>
         body
       </Modal>,
     );

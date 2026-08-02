@@ -1,10 +1,12 @@
-import { useMemo } from 'react';
+import { useMemo, type CSSProperties } from 'react';
 import { WEEKDAY_LABELS, buildYearGrid } from '../domain/calendar';
 import { intensityLevel, minutesByDate } from '../domain/intensity';
-import { CELL_EMPTY_COLOR, shadeForLevel } from '../domain/palette';
 import type { Activity } from '../domain/schema';
 import { formatDuration } from '../domain/time';
 import './ContributionChart.css';
+
+/** Carries the activity color into CSS, which mixes it against the theme's pad. */
+type CellStyle = CSSProperties & { '--cell-color': string };
 
 interface ContributionChartProps {
   activity: Activity;
@@ -122,7 +124,8 @@ export function ContributionChart({
                     key={cell.date}
                     type="button"
                     className="chart-cell"
-                    style={{ background: shadeForLevel(activity.color, level) }}
+                    data-level={level}
+                    style={{ '--cell-color': activity.color } as CellStyle}
                     title={description}
                     aria-label={description}
                     onClick={() => onSelectDay(cell.date)}
@@ -138,12 +141,12 @@ export function ContributionChart({
         <span className="chart-goal">Daily goal: {goalLabel}</span>
         <div className="chart-legend">
           <span>Less</span>
-          <span className="chart-cell legend-cell" style={{ background: CELL_EMPTY_COLOR }} />
-          {([1, 2, 3, 4] as const).map((level) => (
+          {([0, 1, 2, 3, 4] as const).map((level) => (
             <span
               key={level}
               className="chart-cell legend-cell"
-              style={{ background: shadeForLevel(activity.color, level) }}
+              data-level={level}
+              style={{ '--cell-color': activity.color } as CellStyle}
             />
           ))}
           <span>More</span>

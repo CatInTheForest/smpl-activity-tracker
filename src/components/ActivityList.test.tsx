@@ -71,14 +71,14 @@ describe('ActivityList', () => {
 
   it('adds a new activity from the header button', async () => {
     const props = renderList();
-    await userEvent.click(screen.getByRole('button', { name: /add dream/i }));
+    await userEvent.click(screen.getByRole('button', { name: /add activity/i }));
     expect(props.onAdd).toHaveBeenCalledTimes(1);
   });
 
   it('renders no rows without activities, leaving the empty state to its owner', () => {
     renderList({ activities: [], selectedId: null });
     expect(screen.queryAllByRole('listitem')).toHaveLength(0);
-    expect(screen.getByRole('button', { name: 'Add dream' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Add activity' })).toBeInTheDocument();
   });
 
   it('renders titles as text, never as markup', () => {

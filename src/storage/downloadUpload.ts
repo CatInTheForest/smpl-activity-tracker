@@ -4,7 +4,9 @@ import type { RestoreResult, StorageAdapter } from './types';
 import { StorageError } from './types';
 
 const CACHE_KEY = 'dream-tracker/cache';
-const DEFAULT_FILE_NAME = 'dream-tracker.json';
+// Storage keys deliberately keep their original name so a file remembered
+// under the old branding still opens.
+const DEFAULT_FILE_NAME = 'activity-tracker.json';
 
 interface CachePayload {
   fileName: string;

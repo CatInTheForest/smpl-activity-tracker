@@ -51,3 +51,33 @@
   --label: 11px / 1.4 var(--font-mono);
   --label-tracking: 0.12em;
 }
+
+/*
+ * Second chassis: the same instrument in a dark studio rack rather than on a
+ * desk. Only the surfaces change — the pads, the LED and the type scale are
+ * identical, so both themes read as one product.
+ */
+:root[data-theme='studio'] {
+  --color-bg: #161513;
+  --color-panel: #232220;
+  --color-panel-muted: #2b2a27;
+  --color-well: #191816;
+  --color-pad: #35332f;
+  --color-line: #34322e;
+  --color-line-strong: #46433d;
+
+  --color-ink: #ece7db;
+  --color-ink-soft: #9a9488;
+
+  --color-graphite: #e0dbcf;
+  --color-graphite-hover: #f0ebe0;
+  --color-on-graphite: #1b1a18;
+
+  --color-signal: #e2493a;
+  --color-signal-soft: #3a2320;
+  --color-amber: #d9a032;
+
+  --shadow-panel: 0 1px 0 rgb(255 255 255 / 5%) inset, 0 1px 3px rgb(0 0 0 / 35%);
+  --shadow-well: 0 2px 4px rgb(0 0 0 / 45%) inset;
+  --shadow-modal: 0 16px 40px rgb(0 0 0 / 55%);
+}

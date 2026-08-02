@@ -66,14 +66,19 @@ describe('ContributionChart', () => {
     );
   });
 
-  it('shades a completed day more strongly than a partial one', () => {
+  it('marks a completed day at a higher intensity than a partial one', () => {
     renderChart();
+    // The shade itself is mixed in CSS against the current theme's pad, so the
+    // level and the activity color are what the component is responsible for.
+    // The rendered colors are asserted in the functional suite, in a browser.
     const completed = screen.getByRole('button', { name: /^2026-03-10/ });
     const partial = screen.getByRole('button', { name: /^2026-05-02/ });
     const empty = screen.getByRole('button', { name: /^2026-03-11/ });
 
-    expect(completed).toHaveStyle({ backgroundColor: '#40c463' });
-    expect(partial.getAttribute('style')).not.toBe(empty.getAttribute('style'));
+    expect(completed).toHaveAttribute('data-level', '4');
+    expect(partial).toHaveAttribute('data-level', '1');
+    expect(empty).toHaveAttribute('data-level', '0');
+    expect(completed.style.getPropertyValue('--cell-color')).toBe('#40c463');
   });
 
   it('opens a day when its cell is clicked', async () => {

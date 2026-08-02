@@ -1,5 +1,9 @@
-import { CELL_EMPTY_COLOR, PALETTE, shadeForLevel } from '../domain/palette';
+import type { CSSProperties } from 'react';
+import { PALETTE } from '../domain/palette';
+import './ContributionChart.css';
 import './EmptyState.css';
+
+type CellStyle = CSSProperties & { '--cell-color': string };
 
 interface EmptyStateProps {
   onAdd: () => void;
@@ -22,11 +26,9 @@ function PadBank() {
       {cells.map((index) => (
         <span
           key={index}
-          className="pad-bank-cell"
-          style={{
-            background:
-              index === LIT_INDEX ? shadeForLevel(PALETTE[0], 4) : CELL_EMPTY_COLOR,
-          }}
+          className="chart-cell pad-bank-cell"
+          data-level={index === LIT_INDEX ? 4 : 0}
+          style={{ '--cell-color': PALETTE[0] } as CellStyle}
         />
       ))}
     </div>
@@ -39,15 +41,15 @@ export function EmptyState({ onAdd }: EmptyStateProps) {
       <div className="empty-panel">
         <PadBank />
 
-        <p className="label empty-eyebrow">No dreams loaded</p>
-        <h1 className="empty-title">Track your first dream</h1>
+        <p className="label empty-eyebrow">No activities loaded</p>
+        <h1 className="empty-title">Track your first activity</h1>
         <p className="empty-body">
           Pick something you want to do most days, set a daily goal, and log the time you actually
           spend. Every day you show up lights up a square.
         </p>
 
         <button type="button" className="primary rec empty-action" onClick={onAdd}>
-          Add your first dream
+          Add your first activity
         </button>
       </div>
     </section>

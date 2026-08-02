@@ -5,7 +5,9 @@ import type { RestoreResult, StorageAdapter } from './types';
 import { StorageError, UserCancelledError } from './types';
 
 const HANDLE_KEY = 'dream-tracker/file-handle';
-const DEFAULT_FILE_NAME = 'dream-tracker.json';
+// Storage keys deliberately keep their original name so a file remembered
+// under the old branding still opens.
+const DEFAULT_FILE_NAME = 'activity-tracker.json';
 
 /** Minimal structural types for the File System Access API. */
 interface FileHandleLike {
@@ -25,7 +27,7 @@ const PICKER_OPTIONS = {
   suggestedName: DEFAULT_FILE_NAME,
   types: [
     {
-      description: 'Dream Tracker data',
+      description: 'Activity Tracker data',
       accept: { 'application/json': ['.json'] },
     },
   ],

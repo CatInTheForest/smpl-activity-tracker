@@ -70,9 +70,9 @@ export function ActivityFormModal({
   if (confirmingDelete) {
     return (
       <ConfirmDialog
-        title="Delete dream"
+        title="Delete activity"
         message={`Deleting "${activity?.title ?? ''}" also removes all logged time for it. This cannot be undone.`}
-        confirmLabel="Delete dream"
+        confirmLabel="Delete activity"
         onConfirm={onDelete}
         onCancel={() => setConfirmingDelete(false)}
       />
@@ -80,12 +80,12 @@ export function ActivityFormModal({
   }
 
   return (
-    <Modal title={isEdit ? 'Edit dream' : 'Add dream'} onClose={onClose}>
+    <Modal title={isEdit ? 'Edit activity' : 'Add activity'} onClose={onClose}>
       <form onSubmit={handleSubmit} noValidate>
         <div className="field">
-          <label htmlFor="dream-title">Title of your dream</label>
+          <label htmlFor="activity-title">Title of your activity</label>
           <input
-            id="dream-title"
+            id="activity-title"
             value={title}
             maxLength={LIMITS.titleMax}
             autoComplete="off"
@@ -97,9 +97,9 @@ export function ActivityFormModal({
           <legend>Daily goal</legend>
           <div className="duration-inputs">
             <div>
-              <label htmlFor="dream-hours">Hours</label>
+              <label htmlFor="activity-hours">Hours</label>
               <input
-                id="dream-hours"
+                id="activity-hours"
                 type="number"
                 min={0}
                 max={24}
@@ -109,9 +109,9 @@ export function ActivityFormModal({
               />
             </div>
             <div>
-              <label htmlFor="dream-minutes">Minutes</label>
+              <label htmlFor="activity-minutes">Minutes</label>
               <input
-                id="dream-minutes"
+                id="activity-minutes"
                 type="number"
                 min={0}
                 max={59}
@@ -167,7 +167,7 @@ export function ActivityFormModal({
 
         <div className="modal-actions">
           <button type="submit" className="primary">
-            {isEdit ? 'Save changes' : 'Add dream'}
+            {isEdit ? 'Save changes' : 'Add activity'}
           </button>
           {isEdit ? (
             <button type="button" className="danger" onClick={() => setConfirmingDelete(true)}>

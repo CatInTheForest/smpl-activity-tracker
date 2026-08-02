@@ -49,7 +49,7 @@ describe('FileRecovery in permission mode', () => {
     await screen.findByText(/my-dreams\.json/);
     await userEvent.click(screen.getByRole('button', { name: /choose a different file/i }));
 
-    expect(await screen.findByRole('heading', { name: /dream tracker/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /activity tracker/i })).toBeInTheDocument();
   });
 });
 

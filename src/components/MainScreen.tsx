@@ -149,7 +149,7 @@ export function MainScreen() {
               />
             </>
           ) : (
-            <p className="detail-empty">Select a dream to see its chart, or add your first one.</p>
+            <p className="detail-empty">Select an activity to see its chart, or add your first one.</p>
           )}
         </div>
       </div>

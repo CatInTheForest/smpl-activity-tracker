@@ -1,4 +1,4 @@
-import { addDream, createProfile, expect, logSession, readSavedFile, test, todayIso } from './fixtures';
+import { addActivity, createProfile, expect, logSession, readSavedFile, test, todayIso } from './fixtures';
 
 const TODAY = todayIso();
 
@@ -7,21 +7,21 @@ function cell(page: import('@playwright/test').Page, date = TODAY) {
   return page.getByRole('button', { name: new RegExp(`^${date}`) });
 }
 
-test.describe('dreams', () => {
-  test('adding a dream selects it and shows its chart', async ({ appPage }) => {
+test.describe('activities', () => {
+  test('adding an activity selects it and shows its chart', async ({ appPage }) => {
     await createProfile(appPage);
-    await addDream(appPage, { title: 'Reading python book' });
+    await addActivity(appPage, { title: 'Reading python book' });
 
     await expect(appPage.getByLabel('Activity chart for Reading python book')).toBeVisible();
     await expect(appPage.getByText('0 active days in')).toBeVisible();
     await expect(appPage.getByText('Daily goal: 1h')).toBeVisible();
   });
 
-  test('switching between dreams swaps chart and notes', async ({ appPage }) => {
+  test('switching between activities swaps chart and notes', async ({ appPage }) => {
     await createProfile(appPage);
-    await addDream(appPage, { title: 'Guitar' });
+    await addActivity(appPage, { title: 'Guitar' });
     await appPage.getByLabel('General notes for the activity').fill('Practice scales');
-    await addDream(appPage, { title: 'Spanish', hours: '0', minutes: '30' });
+    await addActivity(appPage, { title: 'Spanish', hours: '0', minutes: '30' });
     await appPage.getByLabel('General notes for the activity').fill('Duolingo');
 
     await appPage.getByRole('button', { name: 'Guitar', exact: true }).click();
@@ -34,14 +34,14 @@ test.describe('dreams', () => {
     await expect(appPage.getByLabel('General notes for the activity')).toHaveValue('Duolingo');
   });
 
-  test('editing a dream renames it and keeps its logged time', async ({ appPage }) => {
+  test('editing an activity renames it and keeps its logged time', async ({ appPage }) => {
     await createProfile(appPage);
-    await addDream(appPage, { title: 'Guitar' });
+    await addActivity(appPage, { title: 'Guitar' });
     await logSession(appPage, { minutes: '30' });
 
     await appPage.getByRole('button', { name: 'Edit Guitar' }).click();
-    const dialog = appPage.getByRole('dialog', { name: 'Edit dream' });
-    await dialog.getByLabel('Title of your dream').fill('Classical guitar');
+    const dialog = appPage.getByRole('dialog', { name: 'Edit activity' });
+    await dialog.getByLabel('Title of your activity').fill('Classical guitar');
     await dialog.getByRole('button', { name: 'Save changes' }).click();
 
     await expect(appPage.getByRole('button', { name: 'Classical guitar', exact: true })).toBeVisible();
@@ -52,13 +52,13 @@ test.describe('dreams', () => {
     appPage,
   }) => {
     await createProfile(appPage);
-    await addDream(appPage, { title: 'Guitar' });
+    await addActivity(appPage, { title: 'Guitar' });
     await logSession(appPage, { minutes: '30' });
 
     const atOneHour = await cell(appPage).evaluate((el) => getComputedStyle(el).backgroundColor);
 
     await appPage.getByRole('button', { name: 'Edit Guitar' }).click();
-    const dialog = appPage.getByRole('dialog', { name: 'Edit dream' });
+    const dialog = appPage.getByRole('dialog', { name: 'Edit activity' });
     await dialog.getByLabel('Hours').fill('3');
     await dialog.getByRole('button', { name: 'Save changes' }).click();
 
@@ -67,37 +67,37 @@ test.describe('dreams', () => {
     expect(atThreeHours).not.toBe(atOneHour);
   });
 
-  test('deleting a dream needs confirmation and can be cancelled', async ({ appPage }) => {
+  test('deleting an activity needs confirmation and can be cancelled', async ({ appPage }) => {
     await createProfile(appPage);
-    await addDream(appPage, { title: 'Guitar' });
+    await addActivity(appPage, { title: 'Guitar' });
 
     await appPage.getByRole('button', { name: 'Edit Guitar' }).click();
     await appPage.getByRole('button', { name: 'Delete', exact: true }).click();
     await appPage.getByRole('button', { name: 'Cancel' }).click();
-    await expect(appPage.getByRole('dialog', { name: 'Edit dream' })).toBeVisible();
+    await expect(appPage.getByRole('dialog', { name: 'Edit activity' })).toBeVisible();
 
     await appPage.getByRole('button', { name: 'Delete', exact: true }).click();
-    await appPage.getByRole('button', { name: 'Delete dream' }).click();
+    await appPage.getByRole('button', { name: 'Delete activity' }).click();
 
-    await expect(appPage.getByRole('heading', { name: 'Track your first dream' })).toBeVisible();
+    await expect(appPage.getByRole('heading', { name: 'Track your first activity' })).toBeVisible();
   });
 
   test('rejects an empty title and an impossible goal', async ({ appPage }) => {
     await createProfile(appPage);
-    await appPage.getByRole('button', { name: 'Add your first dream' }).click();
-    const dialog = appPage.getByRole('dialog', { name: 'Add dream' });
+    await appPage.getByRole('button', { name: 'Add your first activity' }).click();
+    const dialog = appPage.getByRole('dialog', { name: 'Add activity' });
 
-    await dialog.getByRole('button', { name: 'Add dream', exact: true }).click();
+    await dialog.getByRole('button', { name: 'Add activity', exact: true }).click();
     await expect(dialog.getByText('Title is required.')).toBeVisible();
 
-    await dialog.getByLabel('Title of your dream').fill('Guitar');
+    await dialog.getByLabel('Title of your activity').fill('Guitar');
     await dialog.getByLabel('Hours').fill('25');
-    await dialog.getByRole('button', { name: 'Add dream', exact: true }).click();
+    await dialog.getByRole('button', { name: 'Add activity', exact: true }).click();
     await expect(dialog.getByText(/cannot exceed 24 hours/)).toBeVisible();
 
     await dialog.getByLabel('Hours').fill('0');
     await dialog.getByLabel('Minutes', { exact: true }).fill('0');
-    await dialog.getByRole('button', { name: 'Add dream', exact: true }).click();
+    await dialog.getByRole('button', { name: 'Add activity', exact: true }).click();
     await expect(dialog.getByText(/Set a daily goal/)).toBeVisible();
   });
 });
@@ -105,7 +105,7 @@ test.describe('dreams', () => {
 test.describe('logging time', () => {
   test('sums several sessions in a day and fills the cell at the goal', async ({ appPage }) => {
     await createProfile(appPage);
-    await addDream(appPage, { title: 'Guitar' });
+    await addActivity(appPage, { title: 'Guitar' });
 
     await logSession(appPage, { minutes: '30', note: 'Morning' });
     await expect(cell(appPage)).toHaveAttribute('title', `${TODAY}: 30m of 1h goal`);
@@ -120,7 +120,7 @@ test.describe('logging time', () => {
 
   test('shows every session for a day, with its notes', async ({ appPage }) => {
     await createProfile(appPage);
-    await addDream(appPage, { title: 'Guitar' });
+    await addActivity(appPage, { title: 'Guitar' });
     await logSession(appPage, { minutes: '30', note: 'Morning' });
     await logSession(appPage, { minutes: '45', note: 'Evening' });
 
@@ -135,22 +135,22 @@ test.describe('logging time', () => {
 
   test('edits a session from the day popup', async ({ appPage }) => {
     await createProfile(appPage);
-    await addDream(appPage, { title: 'Guitar' });
+    await addActivity(appPage, { title: 'Guitar' });
     await logSession(appPage, { minutes: '30' });
 
     await cell(appPage).click();
     await appPage.getByRole('button', { name: /^Edit session/ }).click();
 
-    const meter = appPage.getByRole('dialog', { name: 'Activity meter' });
+    const meter = appPage.getByRole('dialog', { name: 'Log session' });
     await meter.getByLabel('Minutes spent').fill('50');
-    await meter.getByRole('button', { name: 'Save activity' }).click();
+    await meter.getByRole('button', { name: 'Save session' }).click();
 
     await expect(cell(appPage)).toHaveAttribute('title', `${TODAY}: 50m of 1h goal`);
   });
 
   test('deletes a session after confirmation', async ({ appPage }) => {
     await createProfile(appPage);
-    await addDream(appPage, { title: 'Guitar' });
+    await addActivity(appPage, { title: 'Guitar' });
     await logSession(appPage, { minutes: '30' });
 
     await cell(appPage).click();
@@ -163,7 +163,7 @@ test.describe('logging time', () => {
 
   test('adding a session from a day popup prefills that date', async ({ appPage }) => {
     await createProfile(appPage);
-    await addDream(appPage, { title: 'Guitar' });
+    await addActivity(appPage, { title: 'Guitar' });
 
     await cell(appPage).click();
     await appPage.getByRole('button', { name: 'Add session' }).click();
@@ -173,23 +173,23 @@ test.describe('logging time', () => {
 
   test('refuses a future date and a zero duration', async ({ appPage }) => {
     await createProfile(appPage);
-    await addDream(appPage, { title: 'Guitar' });
+    await addActivity(appPage, { title: 'Guitar' });
 
     await appPage.getByRole('button', { name: 'Log time' }).click();
-    const dialog = appPage.getByRole('dialog', { name: 'Activity meter' });
+    const dialog = appPage.getByRole('dialog', { name: 'Log session' });
 
-    await dialog.getByRole('button', { name: 'Add activity' }).click();
-    await expect(dialog.getByText(/how long you spent/)).toBeVisible();
+    await dialog.getByRole('button', { name: 'Add session' }).click();
+    await expect(dialog.getByText(/how long the session lasted/)).toBeVisible();
 
     await dialog.getByLabel('Minutes spent').fill('30');
     await dialog.getByLabel('Date', { exact: true }).fill(`${new Date().getFullYear() + 1}-01-01`);
-    await dialog.getByRole('button', { name: 'Add activity' }).click();
+    await dialog.getByRole('button', { name: 'Add session' }).click();
     await expect(dialog.getByText(/cannot log time in the future/)).toBeVisible();
   });
 
   test('caps the date input at today', async ({ appPage }) => {
     await createProfile(appPage);
-    await addDream(appPage, { title: 'Guitar' });
+    await addActivity(appPage, { title: 'Guitar' });
     await appPage.getByRole('button', { name: 'Log time' }).click();
 
     await expect(appPage.getByLabel('Date', { exact: true })).toHaveAttribute('max', TODAY);
@@ -199,7 +199,7 @@ test.describe('logging time', () => {
 test.describe('the chart itself', () => {
   test('renders one cell per day and labels every month', async ({ appPage }) => {
     await createProfile(appPage);
-    await addDream(appPage, { title: 'Guitar' });
+    await addActivity(appPage, { title: 'Guitar' });
 
     const year = new Date().getFullYear();
     const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
@@ -214,7 +214,7 @@ test.describe('the chart itself', () => {
 
   test('aligns weekday labels with the grid rows', async ({ appPage }) => {
     await createProfile(appPage);
-    await addDream(appPage, { title: 'Guitar' });
+    await addActivity(appPage, { title: 'Guitar' });
 
     const offsets = await appPage.evaluate(() => {
       const round = (el: Element) => Math.round(el.getBoundingClientRect().top);
@@ -230,7 +230,7 @@ test.describe('the chart itself', () => {
 
   test('navigates years within the available range only', async ({ appPage }) => {
     await createProfile(appPage);
-    await addDream(appPage, { title: 'Guitar' });
+    await addActivity(appPage, { title: 'Guitar' });
 
     const year = new Date().getFullYear();
     await expect(appPage.getByRole('button', { name: 'Next year' })).toBeDisabled();
@@ -244,7 +244,7 @@ test.describe('the chart itself', () => {
 test.describe('notes', () => {
   test('persists general notes to the file', async ({ appPage }) => {
     await createProfile(appPage);
-    await addDream(appPage, { title: 'Guitar' });
+    await addActivity(appPage, { title: 'Guitar' });
     await appPage.getByLabel('General notes for the activity').fill('1. Buy a book\n2. Chapter one');
 
     await expect
@@ -259,7 +259,7 @@ test.describe('notes', () => {
 test.describe('what reaches the file', () => {
   test('stores minutes, notes and colors exactly as shown', async ({ appPage }) => {
     await createProfile(appPage, 'Alex');
-    await addDream(appPage, { title: 'Guitar', hours: '1', minutes: '30' });
+    await addActivity(appPage, { title: 'Guitar', hours: '1', minutes: '30' });
     await logSession(appPage, { hours: '1', minutes: '15', note: 'Long one' });
 
     await expect

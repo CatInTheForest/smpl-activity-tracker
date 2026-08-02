@@ -11,7 +11,7 @@ import { test as base, expect, type Page } from '@playwright/test';
  * FileSystemFileHandle objects, so the adapter reads and writes real files and
  * the handle really does survive a reload in IndexedDB.
  */
-async function installOpfsPickers(page: Page, fileName = 'dream-tracker.json') {
+async function installOpfsPickers(page: Page, fileName = 'activity-tracker.json') {
   await page.addInitScript((name: string) => {
     const getHandle = async () => {
       const root = await navigator.storage.getDirectory();
@@ -90,22 +90,22 @@ export async function createProfile(page: Page, name = 'Alex') {
   await page.getByRole('button', { name: 'Create new file' }).click();
   await page.getByLabel('Your name').fill(name);
   await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByRole('heading', { name: 'Track your first dream' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Track your first activity' })).toBeVisible();
 }
 
-export async function addDream(
+export async function addActivity(
   page: Page,
   { title, hours = '1', minutes = '0' }: { title: string; hours?: string; minutes?: string },
 ) {
   // The empty state offers one big invitation; afterwards it is the list's "+".
-  const invitation = page.getByRole('button', { name: 'Add your first dream' });
-  const listButton = page.getByRole('button', { name: 'Add dream' });
+  const invitation = page.getByRole('button', { name: 'Add your first activity' });
+  const listButton = page.getByRole('button', { name: 'Add activity' });
   await ((await invitation.count()) > 0 ? invitation : listButton).click();
-  const dialog = page.getByRole('dialog', { name: 'Add dream' });
-  await dialog.getByLabel('Title of your dream').fill(title);
+  const dialog = page.getByRole('dialog', { name: 'Add activity' });
+  await dialog.getByLabel('Title of your activity').fill(title);
   await dialog.getByLabel('Hours').fill(hours);
   await dialog.getByLabel('Minutes', { exact: true }).fill(minutes);
-  await dialog.getByRole('button', { name: 'Add dream', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Add activity', exact: true }).click();
   await expect(dialog).toBeHidden();
 }
 
@@ -114,16 +114,16 @@ export async function logSession(
   { hours = '0', minutes, note }: { hours?: string; minutes: string; note?: string },
 ) {
   await page.getByRole('button', { name: 'Log time' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Activity meter' });
+  const dialog = page.getByRole('dialog', { name: 'Log session' });
   await dialog.getByLabel('Hours').fill(hours);
   await dialog.getByLabel('Minutes spent').fill(minutes);
   if (note) await dialog.getByLabel('Notes').fill(note);
-  await dialog.getByRole('button', { name: 'Add activity' }).click();
+  await dialog.getByRole('button', { name: 'Add session' }).click();
   await expect(dialog).toBeHidden();
 }
 
 /** Reads the JSON the app actually wrote, straight out of OPFS. */
-export async function readSavedFile(page: Page, fileName = 'dream-tracker.json') {
+export async function readSavedFile(page: Page, fileName = 'activity-tracker.json') {
   return page.evaluate(async (name: string) => {
     const root = await navigator.storage.getDirectory();
     const handle = await root.getFileHandle(name);

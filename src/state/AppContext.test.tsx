@@ -14,7 +14,7 @@ function fakeAdapter(overrides: Partial<StorageAdapter> = {}): StorageAdapter {
     grantPermission: vi.fn(async () => createEmptyAppData('Alex')),
     createNew: vi.fn(async (profileName: string) => ({
       data: createEmptyAppData(profileName),
-      fileName: 'dream-tracker.json',
+      fileName: 'activity-tracker.json',
     })),
     openExisting: vi.fn(async () => ({ data: createEmptyAppData('Bo'), fileName: 'bo.json' })),
     save: vi.fn(async () => undefined),

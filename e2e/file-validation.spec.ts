@@ -1,4 +1,4 @@
-import { addDream, createProfile, expect, seedFile, test } from './fixtures';
+import { addActivity, createProfile, expect, seedFile, test } from './fixtures';
 
 /**
  * The JSON file is user-editable, so it is untrusted input. A bad file must be
@@ -32,7 +32,7 @@ async function openSeeded(page: import('@playwright/test').Page, contents: strin
 test('accepts a well-formed file', async ({ appPage }) => {
   await openSeeded(appPage, validFile());
 
-  await expect(appPage.getByRole('heading', { name: 'Your dreams' })).toBeVisible();
+  await expect(appPage.getByRole('heading', { name: 'Your activities' })).toBeVisible();
   await expect(appPage.getByRole('button', { name: 'Guitar', exact: true })).toBeVisible();
 });
 
@@ -40,7 +40,7 @@ test('refuses a file from a newer version instead of downgrading it', async ({ a
   await openSeeded(appPage, validFile({ schemaVersion: 99 }));
 
   await expect(appPage.locator('.field-error')).toContainText(/newer version/i);
-  await expect(appPage.getByRole('heading', { name: 'Your dreams' })).toBeHidden();
+  await expect(appPage.getByRole('heading', { name: 'Your activities' })).toBeHidden();
 });
 
 test('refuses malformed JSON', async ({ appPage }) => {
@@ -49,10 +49,10 @@ test('refuses malformed JSON', async ({ appPage }) => {
   await expect(appPage.locator('.field-error')).toContainText(/not valid JSON/i);
 });
 
-test('refuses JSON that is not a Dream Tracker file', async ({ appPage }) => {
+test('refuses JSON that is not an Activity Tracker file', async ({ appPage }) => {
   await openSeeded(appPage, JSON.stringify({ hello: 'world' }));
 
-  await expect(appPage.locator('.field-error')).toContainText(/not a valid Dream Tracker file/i);
+  await expect(appPage.locator('.field-error')).toContainText(/not a valid Activity Tracker file/i);
 });
 
 test('refuses a duration longer than a day', async ({ appPage }) => {
@@ -104,7 +104,7 @@ test('a __proto__ key in the file cannot pollute Object.prototype', async ({ app
   );
 
   // The file is valid but has no activities, so the empty state takes over.
-  await expect(appPage.getByRole('heading', { name: 'Track your first dream' })).toBeVisible();
+  await expect(appPage.getByRole('heading', { name: 'Track your first activity' })).toBeVisible();
   expect(
     await appPage.evaluate(() => ({} as Record<string, unknown>).polluted),
   ).toBeUndefined();
@@ -138,7 +138,7 @@ test('markup in stored text renders as text, not as HTML', async ({ appPage }) =
 
 test('markup typed into a form is also inert', async ({ appPage }) => {
   await createProfile(appPage);
-  await addDream(appPage, { title: '<img src=x onerror="window.__xss=1">' });
+  await addActivity(appPage, { title: '<img src=x onerror="window.__xss=1">' });
 
   expect(await appPage.locator('img').count()).toBe(0);
   expect(

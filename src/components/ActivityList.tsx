@@ -17,12 +17,12 @@ export function ActivityList({
   onAdd,
 }: ActivityListProps) {
   return (
-    <section className="activity-list" aria-label="Your dreams">
+    <section className="activity-list" aria-label="Your activities">
       <header className="activity-list-header">
-        <h1 className="activity-list-title">Your dreams</h1>
-        {/* Quiet on purpose: once dreams exist, adding another is a secondary
+        <h1 className="activity-list-title">Your activities</h1>
+        {/* Quiet on purpose: once activities exist, adding another is a secondary
             act, and the signal LED belongs to the record control. */}
-        <button type="button" className="activity-add" onClick={onAdd} aria-label="Add dream">
+        <button type="button" className="activity-add" onClick={onAdd} aria-label="Add activity">
           +
         </button>
       </header>

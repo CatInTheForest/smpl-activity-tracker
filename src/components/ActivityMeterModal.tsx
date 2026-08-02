@@ -52,7 +52,7 @@ export function ActivityMeterModal({
 
     const spent = toMinutes(Number(hours), Number(minutes));
     if (spent <= 0) {
-      setError('Enter how long you spent on this activity.');
+      setError('Enter how long the session lasted.');
       return;
     }
     if (spent > MAX_MINUTES_PER_DAY) {
@@ -71,7 +71,7 @@ export function ActivityMeterModal({
   }
 
   return (
-    <Modal title="Activity meter" onClose={onClose}>
+    <Modal title="Log session" onClose={onClose}>
       <form onSubmit={handleSubmit} noValidate>
         <div className="duration-inputs">
           <div className="field">
@@ -139,7 +139,7 @@ export function ActivityMeterModal({
 
         <div className="modal-actions">
           <button type="submit" className="primary">
-            {isEdit ? 'Save activity' : 'Add activity'}
+            {isEdit ? 'Save session' : 'Add session'}
           </button>
           <button type="button" className="ghost" onClick={onClose}>
             Cancel

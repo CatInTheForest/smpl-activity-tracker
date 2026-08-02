@@ -41,6 +41,11 @@ function contentSecurityPolicy(): Plugin {
 }
 
 export default defineConfig({
+  /*
+   * GitHub Pages serves a project site from /<repo>/, so assets need that
+   * prefix. The deploy workflow sets BASE_PATH; local builds stay at the root.
+   */
+  base: process.env.BASE_PATH || '/',
   plugins: [react(), contentSecurityPolicy()],
   test: {
     globals: true,

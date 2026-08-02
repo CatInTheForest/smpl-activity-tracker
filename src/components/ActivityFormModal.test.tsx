@@ -30,7 +30,7 @@ function renderForm(overrides: Partial<Parameters<typeof ActivityFormModal>[0]> 
 describe('add mode', () => {
   it('starts empty with an add-oriented title', () => {
     renderForm();
-    expect(screen.getByRole('dialog', { name: /add dream/i })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: /add activity/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/title/i)).toHaveValue('');
     expect(screen.queryByRole('button', { name: /delete/i })).not.toBeInTheDocument();
   });
@@ -43,7 +43,7 @@ describe('add mode', () => {
     await userEvent.type(screen.getByLabelText(/hours/i), '1');
     await userEvent.clear(screen.getByLabelText(/minutes/i));
     await userEvent.type(screen.getByLabelText(/minutes/i), '15');
-    await userEvent.click(screen.getByRole('button', { name: /^add dream$/i }));
+    await userEvent.click(screen.getByRole('button', { name: /^add activity$/i }));
 
     expect(props.onSubmit).toHaveBeenCalledWith({
       title: 'Learning Spanish',
@@ -54,7 +54,7 @@ describe('add mode', () => {
 
   it('rejects an empty title', async () => {
     const props = renderForm();
-    await userEvent.click(screen.getByRole('button', { name: /^add dream$/i }));
+    await userEvent.click(screen.getByRole('button', { name: /^add activity$/i }));
 
     expect(await screen.findByText(/title is required/i)).toBeInTheDocument();
     expect(props.onSubmit).not.toHaveBeenCalled();
@@ -66,7 +66,7 @@ describe('add mode', () => {
     await userEvent.type(screen.getByLabelText(/title/i), 'Reading');
     await userEvent.clear(screen.getByLabelText(/hours/i));
     await userEvent.clear(screen.getByLabelText(/minutes/i));
-    await userEvent.click(screen.getByRole('button', { name: /^add dream$/i }));
+    await userEvent.click(screen.getByRole('button', { name: /^add activity$/i }));
 
     expect(await screen.findByText(/set a daily goal/i)).toBeInTheDocument();
     expect(props.onSubmit).not.toHaveBeenCalled();
@@ -78,7 +78,7 @@ describe('add mode', () => {
     await userEvent.type(screen.getByLabelText(/title/i), 'Reading');
     await userEvent.clear(screen.getByLabelText(/hours/i));
     await userEvent.type(screen.getByLabelText(/hours/i), '25');
-    await userEvent.click(screen.getByRole('button', { name: /^add dream$/i }));
+    await userEvent.click(screen.getByRole('button', { name: /^add activity$/i }));
 
     expect(await screen.findByText(/cannot exceed 24 hours/i)).toBeInTheDocument();
     expect(props.onSubmit).not.toHaveBeenCalled();
@@ -90,7 +90,7 @@ describe('add mode', () => {
 
     await userEvent.type(screen.getByLabelText(/title/i), 'Reading');
     await userEvent.click(screen.getByRole('radio', { name: /random color/i }));
-    await userEvent.click(screen.getByRole('button', { name: /^add dream$/i }));
+    await userEvent.click(screen.getByRole('button', { name: /^add activity$/i }));
 
     const submitted = onSubmit.mock.calls[0]![0] as { color: string };
     expect(PALETTE).toContain(submitted.color);
@@ -102,7 +102,7 @@ describe('add mode', () => {
     await userEvent.type(screen.getByLabelText(/title/i), 'Reading');
     await userEvent.click(screen.getByRole('radio', { name: /choose color/i }));
     await userEvent.click(screen.getByRole('button', { name: `Color ${PALETTE[6]}` }));
-    await userEvent.click(screen.getByRole('button', { name: /^add dream$/i }));
+    await userEvent.click(screen.getByRole('button', { name: /^add activity$/i }));
 
     expect(props.onSubmit).toHaveBeenCalledWith(expect.objectContaining({ color: PALETTE[6] }));
   });
@@ -112,7 +112,7 @@ describe('edit mode', () => {
   it('prefills every field from the activity', () => {
     renderForm({ activity: existing });
 
-    expect(screen.getByRole('dialog', { name: /edit dream/i })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: /edit activity/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/title/i)).toHaveValue('Learning guitar');
     expect(screen.getByLabelText(/hours/i)).toHaveValue(1);
     expect(screen.getByLabelText(/minutes/i)).toHaveValue(30);
@@ -139,7 +139,7 @@ describe('edit mode', () => {
     expect(props.onDelete).not.toHaveBeenCalled();
     expect(screen.getByText(/all logged time/i)).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: /delete dream/i }));
+    await userEvent.click(screen.getByRole('button', { name: /delete activity/i }));
     expect(props.onDelete).toHaveBeenCalledTimes(1);
   });
 
@@ -150,6 +150,6 @@ describe('edit mode', () => {
     await userEvent.click(screen.getByRole('button', { name: /^cancel$/i }));
 
     expect(props.onDelete).not.toHaveBeenCalled();
-    expect(screen.getByRole('dialog', { name: /edit dream/i })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: /edit activity/i })).toBeInTheDocument();
   });
 });

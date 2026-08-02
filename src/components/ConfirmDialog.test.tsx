@@ -7,7 +7,7 @@ describe('ConfirmDialog', () => {
   it('shows the message and both actions', () => {
     render(
       <ConfirmDialog
-        title="Delete dream"
+        title="Delete activity"
         message="This removes all logged time."
         confirmLabel="Delete"
         onConfirm={vi.fn()}
@@ -25,7 +25,7 @@ describe('ConfirmDialog', () => {
     const onCancel = vi.fn();
     render(
       <ConfirmDialog
-        title="Delete dream"
+        title="Delete activity"
         message="Gone for good."
         confirmLabel="Delete"
         onConfirm={onConfirm}
@@ -43,7 +43,7 @@ describe('ConfirmDialog', () => {
     const onCancel = vi.fn();
     render(
       <ConfirmDialog
-        title="Delete dream"
+        title="Delete activity"
         message="Gone for good."
         confirmLabel="Delete"
         onConfirm={vi.fn()}

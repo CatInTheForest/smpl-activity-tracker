@@ -44,7 +44,7 @@ describe('add mode', () => {
     await userEvent.clear(screen.getByLabelText(/minutes spent/i));
     await userEvent.type(screen.getByLabelText(/minutes spent/i), '20');
     await userEvent.type(screen.getByLabelText(/notes/i), 'Good session');
-    await userEvent.click(screen.getByRole('button', { name: /add activity/i }));
+    await userEvent.click(screen.getByRole('button', { name: /add session/i }));
 
     expect(props.onSubmit).toHaveBeenCalledWith({
       date: '2026-02-14',
@@ -60,7 +60,7 @@ describe('add mode', () => {
     await userEvent.type(screen.getByLabelText(/time of day/i), '19:30');
     await userEvent.clear(screen.getByLabelText(/minutes spent/i));
     await userEvent.type(screen.getByLabelText(/minutes spent/i), '30');
-    await userEvent.click(screen.getByRole('button', { name: /add activity/i }));
+    await userEvent.click(screen.getByRole('button', { name: /add session/i }));
 
     expect(props.onSubmit).toHaveBeenCalledWith(expect.objectContaining({ timeOfDay: '19:30' }));
   });
@@ -70,9 +70,9 @@ describe('add mode', () => {
 
     await userEvent.clear(screen.getByLabelText(/^hours$/i));
     await userEvent.clear(screen.getByLabelText(/minutes spent/i));
-    await userEvent.click(screen.getByRole('button', { name: /add activity/i }));
+    await userEvent.click(screen.getByRole('button', { name: /add session/i }));
 
-    expect(await screen.findByText(/how long you spent/i)).toBeInTheDocument();
+    expect(await screen.findByText(/how long the session lasted/i)).toBeInTheDocument();
     expect(props.onSubmit).not.toHaveBeenCalled();
   });
 
@@ -81,7 +81,7 @@ describe('add mode', () => {
 
     await userEvent.clear(screen.getByLabelText(/^hours$/i));
     await userEvent.type(screen.getByLabelText(/^hours$/i), '25');
-    await userEvent.click(screen.getByRole('button', { name: /add activity/i }));
+    await userEvent.click(screen.getByRole('button', { name: /add session/i }));
 
     expect(await screen.findByText(/cannot exceed 24 hours/i)).toBeInTheDocument();
     expect(props.onSubmit).not.toHaveBeenCalled();
@@ -98,7 +98,7 @@ describe('add mode', () => {
     await userEvent.type(screen.getByLabelText(/^date$/i), futureIso);
     await userEvent.clear(screen.getByLabelText(/minutes spent/i));
     await userEvent.type(screen.getByLabelText(/minutes spent/i), '30');
-    await userEvent.click(screen.getByRole('button', { name: /add activity/i }));
+    await userEvent.click(screen.getByRole('button', { name: /add session/i }));
 
     expect(await screen.findByText(/cannot log time in the future/i)).toBeInTheDocument();
     expect(props.onSubmit).not.toHaveBeenCalled();
@@ -114,7 +114,7 @@ describe('add mode', () => {
 
     await userEvent.clear(screen.getByLabelText(/minutes spent/i));
     await userEvent.type(screen.getByLabelText(/minutes spent/i), '30');
-    await userEvent.click(screen.getByRole('button', { name: /add activity/i }));
+    await userEvent.click(screen.getByRole('button', { name: /add session/i }));
 
     expect(props.onSubmit).toHaveBeenCalledWith(expect.objectContaining({ note: undefined }));
   });
@@ -129,6 +129,6 @@ describe('edit mode', () => {
     expect(screen.getByLabelText(/^hours$/i)).toHaveValue(1);
     expect(screen.getByLabelText(/minutes spent/i)).toHaveValue(15);
     expect(screen.getByLabelText(/notes/i)).toHaveValue('Chords practice');
-    expect(screen.getByRole('button', { name: /save activity/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /save session/i })).toBeInTheDocument();
   });
 });

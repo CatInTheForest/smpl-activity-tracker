@@ -185,7 +185,7 @@ export function AppProvider({ children, adapter: injectedAdapter }: AppProviderP
   const grantPermission = useCallback(async () => {
     try {
       const data = await adapter.grantPermission();
-      dispatch({ type: 'DATA_LOADED', data, fileName: state.fileName ?? 'dream-tracker.json' });
+      dispatch({ type: 'DATA_LOADED', data, fileName: state.fileName ?? 'activity-tracker.json' });
     } catch (error) {
       handleFailure(error);
     }
@@ -196,7 +196,7 @@ export function AppProvider({ children, adapter: injectedAdapter }: AppProviderP
     dispatch({
       type: 'DATA_LOADED',
       data: state.data,
-      fileName: state.fileName ?? 'dream-tracker.json',
+      fileName: state.fileName ?? 'activity-tracker.json',
     });
   }, [state.data, state.fileName]);
 
