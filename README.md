@@ -68,6 +68,13 @@ workflow sets it from the repository name, and local builds stay at the root.
 Free GitHub Pages requires a public repository. Nothing in this repository
 contains tracked data, so that only publishes the source.
 
+## Appearance
+
+Two chassis, switched from the status strip: **Panel**, a cream hardware face,
+and **Studio**, the same instrument in a dark rack. The choice is a per-browser
+preference kept in `localStorage`, so it never travels with your data or marks
+the file as unsaved.
+
 ## Browser support
 
 Chrome, Edge, and Opera use the File System Access API: pick your file once and
@@ -163,10 +170,11 @@ handle in IndexedDB across a reload — is the real application code path.
 | Spec | Covers |
 | --- | --- |
 | `onboarding.spec.ts` | Both entry paths, name validation, and the Firefox-style file input |
-| `tracking.spec.ts` | Dream CRUD, logging and editing sessions, chart rendering and alignment, year navigation, notes, and exactly what lands in the file |
+| `tracking.spec.ts` | Activity CRUD, logging and editing sessions, chart rendering and alignment, year navigation, notes, and exactly what lands in the file |
 | `persistence.spec.ts` | Reload restore, a lost handle, a file deleted behind the app, autosave, and the manual-download path |
 | `file-validation.spec.ts` | Newer schema versions, malformed JSON, out-of-range values, prototype pollution, XSS payloads, and the network lockdown |
 | `picker-failures.spec.ts` | What the user sees when the file dialog is dismissed, blocked, or throws |
+| `themes-and-files.spec.ts` | Switching chassis, remembering the choice, and opening a different file mid-session |
 
 The `downloadPage` fixture deletes the pickers entirely, which is how the
 Firefox and Safari code path stays under test from a Chromium runner.

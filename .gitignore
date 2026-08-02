@@ -8,3 +8,4 @@ dist/
 *.png
 test-results/
 playwright-report/
+pages-check/
