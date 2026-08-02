@@ -63,14 +63,25 @@ export function AppProvider({ children, adapter: injectedAdapter }: AppProviderP
   const latestStatus = useRef(state.status);
   latestStatus.current = state.status;
 
-  /** Turn any thrown value into a dispatch, keeping cancellation silent. */
+  /**
+   * Turn any thrown value into a dispatch. Dismissing a file dialog is silent;
+   * everything else names the underlying error, because a button that appears
+   * to do nothing is indistinguishable from a broken app.
+   */
   const handleFailure = useCallback((error: unknown) => {
     if (error instanceof UserCancelledError) return;
-    const message =
-      error instanceof StorageError
-        ? error.message
-        : 'Something went wrong while accessing the file.';
-    dispatch({ type: 'SET_ERROR', message });
+
+    if (error instanceof StorageError) {
+      dispatch({ type: 'SET_ERROR', message: error.message });
+      return;
+    }
+
+    const detail =
+      error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+    dispatch({
+      type: 'SET_ERROR',
+      message: `Could not access the file (${detail}). Try again, and make sure no other file dialog is already open.`,
+    });
   }, []);
 
   useEffect(() => {

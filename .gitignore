@@ -6,3 +6,5 @@ dist/
 # Browser-verification artifacts
 .playwright-mcp/
 *.png
+test-results/
+playwright-report/

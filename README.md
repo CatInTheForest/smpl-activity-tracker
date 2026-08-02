@@ -28,9 +28,15 @@ data file or open an existing one.
 | `npm run dev` | Start the dev server |
 | `npm run build` | Type-check and build for production |
 | `npm run preview` | Serve the production build |
-| `npm test` | Run the test suite once |
-| `npm run test:watch` | Run tests in watch mode |
+| `npm test` | Run the unit suite once |
+| `npm run test:watch` | Run unit tests in watch mode |
+| `npm run test:e2e` | Run the functional suite in a real browser |
+| `npm run test:e2e:ui` | Same, with Playwright's interactive runner |
+| `npm run test:all` | Both suites |
 | `npm run typecheck` | Type-check without building |
+
+First run of the functional suite needs the browser binary once:
+`npx playwright install chromium`.
 
 ## Browser support
 
@@ -104,3 +110,33 @@ src/
 
 Domain and storage modules have no React dependency and are unit-tested
 directly. Tests live next to the code they cover as `*.test.ts(x)`.
+
+## Testing
+
+Two suites, each covering what the other cannot.
+
+**Unit and component tests** (`src/**/*.test.ts(x)`, Vitest + Testing Library)
+cover pure logic and single components against a mocked storage adapter. They
+are fast and they render inside `StrictMode`, which is where dev-only
+double-effect bugs surface.
+
+**Functional tests** (`e2e/`, Playwright) drive the production build in a real
+browser: real file writes, real reloads, real CSP, real layout.
+
+The one thing no automated test can drive is the operating system's file
+dialog. So `e2e/fixtures.ts` replaces only that: `showSaveFilePicker` and
+`showOpenFilePicker` return handles backed by the Origin Private File System.
+Those are genuine `FileSystemFileHandle` objects, so everything behind the
+dialog — permission checks, reading, validating, writing, remembering the
+handle in IndexedDB across a reload — is the real application code path.
+
+| Spec | Covers |
+| --- | --- |
+| `onboarding.spec.ts` | Both entry paths, name validation, and the Firefox-style file input |
+| `tracking.spec.ts` | Dream CRUD, logging and editing sessions, chart rendering and alignment, year navigation, notes, and exactly what lands in the file |
+| `persistence.spec.ts` | Reload restore, a lost handle, a file deleted behind the app, autosave, and the manual-download path |
+| `file-validation.spec.ts` | Newer schema versions, malformed JSON, out-of-range values, prototype pollution, XSS payloads, and the network lockdown |
+| `picker-failures.spec.ts` | What the user sees when the file dialog is dismissed, blocked, or throws |
+
+The `downloadPage` fixture deletes the pickers entirely, which is how the
+Firefox and Safari code path stays under test from a Chromium runner.

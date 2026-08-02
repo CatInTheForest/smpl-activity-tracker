@@ -46,5 +46,7 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: ['./src/vitest.setup.ts'],
+    // e2e/ belongs to Playwright; Vitest must not try to run those specs.
+    include: ['src/**/*.{test,spec}.{ts,tsx}'],
   },
 });
