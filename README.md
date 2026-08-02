@@ -161,10 +161,14 @@ rejected instead of being downgraded.
 
 ```
 src/
-  domain/      Pure logic: time math, schema validation, palette, calendar, intensity
+  domain/      Pure logic: time math, schema validation, palette, calendar,
+               intensity, note formatting
   storage/     Two file-access adapters behind one interface, plus feature detection
-  state/       Reducer and the context that wires it to storage
+  state/       Reducer, the context that wires it to storage, and the theme
   components/  Screens and modals
+e2e/           Functional tests, run in a real browser
+docs/          design.md, and the implementation plan it was built from
+.scratch/      Ignored. Anything a local run or a debugging session leaves behind
 ```
 
 Domain and storage modules have no React dependency and are unit-tested

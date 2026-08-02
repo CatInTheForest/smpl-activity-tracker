@@ -32,12 +32,13 @@ test.describe('appearance', () => {
     await addActivity(appPage, { title: 'Guitar' });
 
     const emptyCell = appPage.getByRole('button', { name: /no time logged/ }).first();
-    const litOnPanel = await emptyCell.evaluate((el) => getComputedStyle(el).backgroundColor);
+    const padColor = () => emptyCell.evaluate((el) => getComputedStyle(el).backgroundColor);
+    const onPanel = await padColor();
 
     await appPage.getByRole('button', { name: 'Studio' }).click();
 
-    const litOnStudio = await emptyCell.evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(litOnStudio).not.toBe(litOnPanel);
+    // Polled rather than read once: a single snapshot can beat the repaint.
+    await expect.poll(padColor).not.toBe(onPanel);
   });
 
   test('the theme is a preference, so it never dirties the file', async ({ appPage }) => {

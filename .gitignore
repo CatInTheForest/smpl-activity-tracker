@@ -1,11 +1,8 @@
 node_modules/
 dist/
-*.local
-.DS_Store
 
-# Browser-verification artifacts
-.playwright-mcp/
-*.png
-test-results/
-playwright-report/
-pages-check/
+# Everything a local run or a debugging session leaves behind.
+.scratch/
+
+.DS_Store
+*.local
