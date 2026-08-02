@@ -3,9 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      frame-ancestors is deliberately omitted: browsers ignore it in a <meta>
+      CSP and log an error. Serve it as an HTTP header if you host this.
+    -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%230d1117'/%3E%3Crect x='3' y='3' width='4' height='4' rx='1' fill='%23234d32'/%3E%3Crect x='9' y='3' width='4' height='4' rx='1' fill='%2340c463'/%3E%3Crect x='3' y='9' width='4' height='4' rx='1' fill='%2340c463'/%3E%3Crect x='9' y='9' width='4' height='4' rx='1' fill='%23234d32'/%3E%3C/svg%3E"
     />
     <title>Dream Tracker</title>
   </head>
