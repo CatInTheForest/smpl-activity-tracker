@@ -85,13 +85,14 @@ describe('add mode', () => {
   });
 
   it('picks a palette color when choosing random', async () => {
-    const props = renderForm();
+    const onSubmit = vi.fn();
+    renderForm({ onSubmit });
 
     await userEvent.type(screen.getByLabelText(/title/i), 'Reading');
     await userEvent.click(screen.getByRole('radio', { name: /random color/i }));
     await userEvent.click(screen.getByRole('button', { name: /^add dream$/i }));
 
-    const submitted = props.onSubmit.mock.calls[0]![0] as { color: string };
+    const submitted = onSubmit.mock.calls[0]![0] as { color: string };
     expect(PALETTE).toContain(submitted.color);
   });
 
