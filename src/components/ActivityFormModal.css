@@ -1,0 +1,53 @@
+fieldset {
+  border: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.duration-inputs {
+  display: flex;
+  gap: var(--space-3);
+  max-width: 260px;
+}
+
+.color-modes {
+  display: flex;
+  gap: var(--space-5);
+  margin-bottom: var(--space-3);
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text);
+}
+
+.radio-option input {
+  width: auto;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: var(--space-2);
+  max-width: 320px;
+}
+
+.swatch {
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+}
+
+.swatch.selected {
+  border-color: var(--color-text);
+}
